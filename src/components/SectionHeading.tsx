@@ -26,19 +26,21 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     >
       {label && (
         <div
-          className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-2.5 ${
-            isDark ? "text-[#BD9141]" : "text-[#BD9141]"
+          className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-3 ${
+            isDark ? "text-[#E4C578]" : "text-[#9A6E20]"
           }`}
         >
-          <span className="w-5 h-[1.5px] bg-[#BD9141]" />
+          <span className={`w-5 h-[1.5px] ${isDark ? "bg-[#E4C578]" : "bg-[#B8862D]"}`} />
           <span>{label}</span>
-          {isCentered && <span className="w-5 h-[1.5px] bg-[#BD9141]" />}
+          {isCentered && (
+            <span className={`w-5 h-[1.5px] ${isDark ? "bg-[#E4C578]" : "bg-[#B8862D]"}`} />
+          )}
         </div>
       )}
 
       <h2
         className={`font-heading text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight ${
-          isDark ? "text-white" : "text-[#0A1C2E]"
+          isDark ? "text-white" : "text-[#0F2D4A]"
         }`}
         style={{ textWrap: "balance" }}
       >
@@ -48,7 +50,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       {subtitle && (
         <p
           className={`mt-3.5 text-sm sm:text-base leading-relaxed ${
-            isDark ? "text-slate-300" : "text-[#596675]"
+            isDark ? "text-slate-200/90" : "text-[#526071]"
           }`}
         >
           {subtitle}

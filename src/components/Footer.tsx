@@ -17,46 +17,50 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-[#06121E] text-white border-t border-white/10" aria-label="Corporate Footer">
-      {/* Top Gold Accent Line */}
-      <div className="h-1 w-full bg-gradient-to-r from-[#BD9141]/20 via-[#BD9141] to-[#BD9141]/20" />
+    <footer className="bg-[#0F2D4A] text-white border-t border-[#1F5282]/40" aria-label="Corporate Footer">
+      {/* Top Brushed Brass Accent Line */}
+      <div className="h-1 w-full bg-gradient-to-r from-[#B8862D]/30 via-[#E4C578] to-[#B8862D]/30" />
 
-      {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+      {/* Main Footer Content (generous bottom padding so floating contact dock never overlaps footer links or credit line) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 pb-24">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
-          
           {/* COLUMN 1: Brand & Corporate Overview */}
           <div className="space-y-4">
-            <Link to="/" className="inline-block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BD9141]">
-              <div className="bg-white p-2 rounded-sm shadow-sm inline-flex items-center justify-center">
+            <Link
+              to="/"
+              className="inline-block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4C578] rounded-md"
+            >
+              <div className="bg-white px-3 py-1.5 rounded-lg shadow-sm inline-flex items-center justify-center transition-transform group-hover:scale-[1.02]">
                 <img
                   src={companyConfig.headerLogoPath}
                   alt={companyConfig.legalName}
-                  className="h-12 w-auto max-w-[180px] object-contain"
+                  className="h-11 w-auto max-w-[170px] object-contain"
                 />
               </div>
             </Link>
 
-            <p className="text-xs uppercase tracking-widest text-[#BD9141] font-semibold">
+            <p className="text-xs uppercase tracking-widest text-[#E4C578] font-semibold">
               {companyConfig.tagline}
             </p>
 
-            <p className="text-sm text-slate-300 leading-relaxed">
-              RSPM Infrastructure Private Limited is a Maharashtra-based enterprise dedicated to residential developments, commercial structures, civil contracting, and infrastructure solutions with a rigorous commitment to quality and engineering integrity.
+            <p className="text-sm text-slate-200/85 leading-relaxed">
+              RSPM Infrastructure Private Limited is a Maharashtra-based enterprise dedicated to residential developments, commercial structures, civil contracting, and urban infrastructure solutions.
             </p>
 
-            <div className="pt-2 text-xs text-slate-400 space-y-1 border-t border-white/5">
-              <div className="flex items-center gap-1.5 text-slate-300">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#BD9141] shrink-0" />
-                <span>CIN: <strong className="font-mono text-white/90">{companyConfig.cin}</strong></span>
+            <div className="pt-3 text-xs text-slate-300 space-y-1.5 border-t border-white/10">
+              <div className="flex items-center gap-1.5 text-slate-200">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#E4C578] shrink-0" />
+                <span>
+                  CIN: <strong className="font-mono text-white">{companyConfig.cin}</strong>
+                </span>
               </div>
-              <p className="text-slate-400 pl-5">Registered with {companyConfig.roc}</p>
+              <p className="text-slate-300/80 pl-5">Registered with {companyConfig.roc}</p>
             </div>
           </div>
 
           {/* COLUMN 2: Quick Links */}
           <div className="space-y-4">
-            <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-white border-b border-white/10 pb-2">
+            <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-white border-b border-white/15 pb-2.5">
               Quick Links
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -64,9 +68,9 @@ export const Footer: React.FC = () => {
                 <li key={item.href}>
                   <Link
                     to={item.href}
-                    className="text-slate-300 hover:text-[#BD9141] transition-colors inline-flex items-center gap-1.5 group"
+                    className="text-slate-200/85 hover:text-[#E4C578] transition-colors inline-flex items-center gap-1.5 group"
                   >
-                    <ArrowRight className="w-3 h-3 text-[#BD9141]/60 group-hover:text-[#BD9141] group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="w-3 h-3 text-[#E4C578]/70 group-hover:text-[#E4C578] group-hover:translate-x-0.5 transition-transform" />
                     <span>{item.name}</span>
                   </Link>
                 </li>
@@ -74,9 +78,9 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   to="/privacy"
-                  className="text-slate-300 hover:text-[#BD9141] transition-colors inline-flex items-center gap-1.5 group"
+                  className="text-slate-200/85 hover:text-[#E4C578] transition-colors inline-flex items-center gap-1.5 group"
                 >
-                  <ArrowRight className="w-3 h-3 text-[#BD9141]/60 group-hover:text-[#BD9141] group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-3 h-3 text-[#E4C578]/70 group-hover:text-[#E4C578] group-hover:translate-x-0.5 transition-transform" />
                   <span>Privacy Policy</span>
                 </Link>
               </li>
@@ -85,7 +89,7 @@ export const Footer: React.FC = () => {
 
           {/* COLUMN 3: Our Services */}
           <div className="space-y-4">
-            <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-white border-b border-white/10 pb-2">
+            <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-white border-b border-white/15 pb-2.5">
               Our Services
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -93,9 +97,9 @@ export const Footer: React.FC = () => {
                 <li key={index}>
                   <Link
                     to={service.href}
-                    className="text-slate-300 hover:text-[#BD9141] transition-colors inline-flex items-center gap-1.5 group"
+                    className="text-slate-200/85 hover:text-[#E4C578] transition-colors inline-flex items-center gap-1.5 group"
                   >
-                    <ArrowRight className="w-3 h-3 text-[#BD9141]/60 group-hover:text-[#BD9141] group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="w-3 h-3 text-[#E4C578]/70 group-hover:text-[#E4C578] group-hover:translate-x-0.5 transition-transform" />
                     <span>{service.name}</span>
                   </Link>
                 </li>
@@ -105,19 +109,18 @@ export const Footer: React.FC = () => {
 
           {/* COLUMN 4: Contact Information */}
           <div className="space-y-4">
-            <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-white border-b border-white/10 pb-2">
+            <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-white border-b border-white/15 pb-2.5">
               Contact Information
             </h3>
-            <div className="space-y-3 text-sm text-slate-300">
-              
+            <div className="space-y-3.5 text-sm text-slate-200/85">
               {/* Phone */}
               <div className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-[#BD9141] shrink-0 mt-0.5" />
+                <Phone className="w-4 h-4 text-[#E4C578] shrink-0 mt-0.5" />
                 <div>
-                  <span className="block text-xs text-slate-400">Primary Business Contact:</span>
+                  <span className="block text-xs text-slate-300/80">Primary Business Contact:</span>
                   <a
                     href={`tel:${companyConfig.primaryPhone}`}
-                    className="font-medium text-white hover:text-[#BD9141] transition-colors"
+                    className="font-semibold text-white hover:text-[#E4C578] transition-colors"
                   >
                     {companyConfig.primaryPhoneDisplay}
                   </a>
@@ -126,16 +129,16 @@ export const Footer: React.FC = () => {
 
               {/* WhatsApp */}
               <div className="flex items-start gap-2.5">
-                <MessageSquare className="w-4 h-4 text-[#25D366] shrink-0 mt-0.5" />
+                <MessageSquare className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
                 <div>
-                  <span className="block text-xs text-slate-400">Official WhatsApp Desk:</span>
+                  <span className="block text-xs text-slate-300/80">Official WhatsApp Desk:</span>
                   <a
                     href={`${companyConfig.whatsappLink}?text=${encodeURIComponent(companyConfig.prefilledWhatsAppMessage)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-[#25D366] hover:underline inline-flex items-center gap-1"
+                    className="font-semibold text-[#4ADE80] hover:underline inline-flex items-center gap-1"
                   >
-                    <span>+91 90966 71425</span>
+                    <span>{companyConfig.primaryPhoneDisplay}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
@@ -143,42 +146,40 @@ export const Footer: React.FC = () => {
 
               {/* Registered Address */}
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#BD9141] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#E4C578] shrink-0 mt-0.5" />
                 <div>
-                  <span className="block text-xs text-slate-400">Registered Office:</span>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <span className="block text-xs text-slate-300/80">Registered Office:</span>
+                  <p className="text-xs text-slate-200/85 leading-relaxed">
                     {companyConfig.registeredOffice.fullFormatted}
                   </p>
                   <a
                     href={companyConfig.googleMapsQueryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 mt-1.5 text-xs text-[#BD9141] hover:underline"
+                    className="inline-flex items-center gap-1 mt-1.5 text-xs text-[#E4C578] hover:underline font-medium"
                   >
                     <span>View Location on Google Maps</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
-
             </div>
           </div>
-
         </div>
 
         {/* Bottom Bar: Copyright & Subtle Developer Attribution */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="mt-12 pt-7 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300/85">
           <p className="text-center sm:text-left">
             © {currentYear} {companyConfig.legalName}. All Rights Reserved.
           </p>
 
           <p className="text-center sm:text-right">
-            Website Designed & Developed by{" "}
+            Website Designed &amp; Developed by{" "}
             <a
               href={companyConfig.developerAttribution.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-300 hover:text-[#BD9141] underline transition-colors"
+              className="text-white hover:text-[#E4C578] underline transition-colors"
             >
               {companyConfig.developerAttribution.name}
             </a>

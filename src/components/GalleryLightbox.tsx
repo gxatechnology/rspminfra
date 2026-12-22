@@ -47,36 +47,35 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Image Preview Lightbox"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-3 sm:p-6 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2D4A]/92 p-3 sm:p-6 backdrop-blur-md"
     >
       {/* Top Header inside Lightbox */}
-      <div className="absolute top-0 left-0 right-0 p-4 sm:p-6 flex items-center justify-between z-10 bg-gradient-to-b from-black/80 to-transparent">
-        <div className="text-white text-xs sm:text-sm font-medium">
-          <span className="text-[#BD9141] font-bold">{currentIndex + 1}</span>
+      <div className="absolute top-0 left-0 right-0 p-4 sm:p-6 flex items-center justify-between z-10">
+        <div className="text-white text-xs sm:text-sm font-medium bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+          <span className="text-[#E4C578] font-bold">{currentIndex + 1}</span>
           <span className="text-white/40 mx-1.5">/</span>
-          <span className="text-white/70">{totalImages}</span>
-          <span className="hidden sm:inline-block ml-3 px-2 py-0.5 text-xs bg-white/10 rounded text-slate-300">
+          <span className="text-white/80">{totalImages}</span>
+          <span className="hidden sm:inline-block ml-3 pl-3 border-l border-white/20 text-xs text-slate-200">
             {image.categoryDisplay}
           </span>
         </div>
 
-        {/* Close Button: min 44x44px touch target */}
         <button
           type="button"
           onClick={onClose}
           aria-label="Close Lightbox (Escape)"
-          className="flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BD9141]"
+          className="flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4C578]"
         >
           <X className="w-6 h-6" />
         </button>
       </div>
 
-      {/* Navigation Buttons: min 44x44px touch target */}
+      {/* Navigation Buttons */}
       <button
         type="button"
         onClick={onPrev}
         aria-label="Previous image (Left Arrow)"
-        className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center min-w-[44px] min-h-[44px] p-3 rounded-full bg-black/60 hover:bg-[#BD9141] hover:text-[#0A1C2E] text-white border border-white/10 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BD9141]"
+        className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center min-w-[44px] min-h-[44px] p-3 rounded-full bg-white/15 hover:bg-[#B8862D] text-white border border-white/20 backdrop-blur-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4C578]"
       >
         <ChevronLeft className="w-6 h-6" />
       </button>
@@ -85,7 +84,7 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
         type="button"
         onClick={onNext}
         aria-label="Next image (Right Arrow)"
-        className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center min-w-[44px] min-h-[44px] p-3 rounded-full bg-black/60 hover:bg-[#BD9141] hover:text-[#0A1C2E] text-white border border-white/10 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BD9141]"
+        className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center min-w-[44px] min-h-[44px] p-3 rounded-full bg-white/15 hover:bg-[#B8862D] text-white border border-white/20 backdrop-blur-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4C578]"
       >
         <ChevronRight className="w-6 h-6" />
       </button>
@@ -96,21 +95,21 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
           src={image.imageUrl}
           alt={image.title}
           fallbackTitle={image.title}
-          className="max-h-[70vh] sm:max-h-[75vh] w-auto max-w-full object-contain rounded-md shadow-2xl"
+          className="max-h-[68vh] sm:max-h-[73vh] w-auto max-w-full object-contain rounded-xl shadow-2xl border border-white/15"
         />
 
         {/* Caption Card */}
-        <div className="mt-4 p-4 bg-black/70 border border-white/10 rounded-lg max-w-2xl text-center backdrop-blur-sm">
-          <h4 className="text-white font-heading font-semibold text-sm sm:text-base">
+        <div className="mt-4 p-4 sm:p-5 bg-white text-[#0F2D4A] rounded-xl max-w-2xl text-center shadow-xl">
+          <h4 className="font-heading font-bold text-sm sm:text-base">
             {image.title}
           </h4>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1">
+          <p className="text-xs sm:text-sm text-[#526071] mt-1">
             {image.caption}
           </p>
           {image.isIllustrative && (
-            <div className="mt-2 inline-flex items-center gap-1 text-[11px] text-[#BD9141]">
-              <Info className="w-3 h-3" />
-              <span>Illustrative architectural visualization</span>
+            <div className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-[#9A6E20]">
+              <Info className="w-3.5 h-3.5" />
+              <span>Representative illustrative architectural visualization</span>
             </div>
           )}
         </div>

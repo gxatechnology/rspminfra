@@ -22,60 +22,56 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   };
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden group hover:shadow-md hover:border-[#BD9141]/40 transition-all duration-300">
-      {/* Cover Image Container with fallback */}
+    <div className="card-elevated flex flex-col h-full bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden group hover:border-[#B8862D]/50">
       <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
         <SafeImage
           src={project.coverImage}
           alt={project.name}
           fallbackTitle={project.name}
+          loading="lazy"
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
-        {/* Status & Category unboxed metadata header */}
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-          <span className="px-2.5 py-1 text-[11px] font-semibold bg-[#0A1C2E]/90 text-white rounded backdrop-blur-sm">
+          <span className="px-2.5 py-1 text-[11px] font-semibold bg-[#0F2D4A]/90 text-white rounded-md backdrop-blur-sm">
             {project.categoryDisplay}
           </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold bg-white/95 text-slate-800 rounded shadow-sm backdrop-blur-sm">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold bg-white/95 text-slate-800 rounded-md shadow-sm backdrop-blur-sm">
             {getStatusIcon(project.status)}
             <span>{project.statusDisplay}</span>
           </span>
         </div>
       </div>
 
-      {/* Content */}
       <div className="p-5 sm:p-6 flex flex-col flex-1">
-        <div className="flex items-center gap-1.5 text-xs text-[#BD9141] font-medium mb-1.5">
+        <div className="flex items-center gap-1.5 text-xs text-[#9A6E20] font-semibold mb-1.5">
           <MapPin className="w-3.5 h-3.5" />
           <span>{project.city}, {project.state}</span>
         </div>
 
-        <h3 className="font-heading text-lg font-bold text-[#0A1C2E] group-hover:text-[#BD9141] transition-colors mb-2">
+        <h3 className="font-heading text-lg font-bold text-[#0F2D4A] group-hover:text-[#1F5282] transition-colors mb-2">
           {project.name}
         </h3>
 
-        <p className="text-xs sm:text-sm text-[#596675] leading-relaxed mb-4 line-clamp-3">
+        <p className="text-xs sm:text-sm text-[#526071] leading-relaxed mb-4 line-clamp-3">
           {project.description}
         </p>
 
-        {/* Highlights / Optional fields */}
         {project.highlights && project.highlights.length > 0 && (
           <ul className="mb-4 space-y-1 text-xs text-slate-600">
             {project.highlights.slice(0, 2).map((hl, idx) => (
               <li key={idx} className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#BD9141]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#B8862D]" />
                 <span>{hl}</span>
               </li>
             ))}
           </ul>
         )}
 
-        {/* Bottom Metadata */}
-        <div className="pt-3 border-t border-slate-100 mt-auto flex items-center justify-between text-[11px] text-slate-400">
+        <div className="pt-3 border-t border-slate-100 mt-auto flex items-center justify-between text-[11px] text-slate-500">
           {project.completionDate && (
             <span className="flex items-center gap-1">
-              <Calendar className="w-3 h-3 text-[#BD9141]" />
+              <Calendar className="w-3 h-3 text-[#B8862D]" />
               <span>{project.completionDate}</span>
             </span>
           )}

@@ -7,7 +7,7 @@ export interface GalleryImage {
   categoryDisplay: string;
   imageUrl: string;
   caption: string;
-  isIllustrative: boolean; // Transparency flag
+  isIllustrative: boolean;
 }
 
 export const galleryCategories = [
@@ -19,80 +19,98 @@ export const galleryCategories = [
 ] as const;
 
 /**
- * Illustrative architectural & construction gallery images.
- * Explicitly marked as illustrative concepts until client authentic photography is added.
+ * Representative Indian & Mumbai architectural and construction visuals.
+ * Marked as illustrative until verified RSPM site photography is published.
  */
 export const galleryImagesData: GalleryImage[] = [
   {
     id: "gal-1",
-    title: "Urban Residential Architectural High-Rise",
+    title: "Mumbai & Thane Urban Residential Complex",
     category: "residential",
     categoryDisplay: "Residential",
     imageUrl: "/assets/images/residential.jpg",
-    caption: "Multi-storey contemporary residential tower with expansive balconies and energy-efficient glazing.",
+    caption: "Modern multi-storey residential apartment development with sandstone facade, glass balconies, and landscaped podium courtyard.",
     isIllustrative: true
   },
   {
     id: "gal-2",
-    title: "Commercial Grade Office Facade",
+    title: "BKC Corporate Commercial Tower, Mumbai",
     category: "commercial",
     categoryDisplay: "Commercial",
     imageUrl: "/assets/images/commercial.jpg",
-    caption: "Modern corporate tower displaying geometric glass curtain walls and structural balance.",
+    caption: "Contemporary corporate office facade in Bandra-Kurla Complex combining granite masonry and structural glass glazing.",
     isIllustrative: true
   },
   {
     id: "gal-3",
-    title: "Bridge & Civil Infrastructure Engineering",
+    title: "Elevated Urban Flyover & Road Infrastructure, Mumbai",
     category: "infrastructure",
     categoryDisplay: "Infrastructure",
     imageUrl: "/assets/images/infrastructure.jpg",
-    caption: "Heavy civil infrastructure work emphasizing curved structural arches and foundational stability.",
+    caption: "Heavy civil engineering and elevated concrete carriageway servicing Mumbai's commercial district.",
     isIllustrative: true
   },
   {
     id: "gal-4",
-    title: "On-Site Structural Reinforcement & Casting",
+    title: "Multi-Level RCC & Structural Steel Framework",
     category: "construction-sites",
     categoryDisplay: "Construction Sites",
     imageUrl: "/assets/images/structural.jpg",
-    caption: "Precision reinforced concrete steel rebar fixing and formwork assembly during foundational phases.",
+    caption: "Post-tensioned concrete floor slabs and cellular structural steel framing during multi-storey execution.",
     isIllustrative: true
   },
   {
     id: "gal-5",
-    title: "Modern Architectural Housing Enclave",
+    title: "Mumbai High-Rise Residential Facade",
     category: "residential",
     categoryDisplay: "Residential",
     imageUrl: "/assets/images/gallery_villa.jpg",
-    caption: "Premium residential villa architecture highlighting clean geometries and natural daylight integration.",
+    caption: "High-density urban residential tower design showcasing vertical ventilation shafts and balcony protection.",
     isIllustrative: true
   },
   {
     id: "gal-6",
-    title: "Large-Scale Earthworks & Site Excavation",
+    title: "Coastal Infrastructure & Urban Skyline, Mumbai",
     category: "infrastructure",
     categoryDisplay: "Infrastructure",
-    imageUrl: "/assets/images/civil_construction.jpg",
-    caption: "Systematic site development, land grading, and regional utility network preparations.",
+    imageUrl: "/assets/images/who_we_are_civil.jpg",
+    caption: "Large-scale coastal transport infrastructure connecting Mumbai's western suburbs and commercial hubs.",
     isIllustrative: true
   },
   {
     id: "gal-7",
-    title: "Retail & Commercial Plaza Interior Shell",
+    title: "Commercial & Transit Plaza Interior Concourse",
     category: "commercial",
     categoryDisplay: "Commercial",
     imageUrl: "/assets/images/gallery_retail.jpg",
-    caption: "Spacious atrium engineering with open sightlines and durable commercial flooring substrates.",
+    caption: "High-traffic granite and stone interior concourse with stainless-steel balustrades and linear architectural lighting.",
     isIllustrative: true
   },
   {
     id: "gal-8",
-    title: "Tower Crane & Multi-Level Structural Coordination",
+    title: "On-Site Project Engineering & Coordination",
     category: "construction-sites",
     categoryDisplay: "Construction Sites",
     imageUrl: "/assets/images/coordination.jpg",
-    caption: "Active construction staging showcasing rigorous safety protocols and coordinated hoisting operations.",
+    caption: "Civil engineers and project supervisors reviewing structural blueprints and site milestones on an active Indian RCC build.",
+    isIllustrative: true
+  },
+  {
+    id: "gal-9",
+    title: "Contemporary Facade Upgrade & Cladding",
+    category: "construction-sites",
+    categoryDisplay: "Construction Sites",
+    imageUrl: "/assets/images/renovation.jpg",
+    caption: "Precision stone cladding and architectural glass modernization during building redevelopment.",
+    isIllustrative: true
+  },
+  {
+    id: "gal-10",
+    title: "Reinforced Concrete Rebar Lattice Assembly",
+    category: "construction-sites",
+    categoryDisplay: "Construction Sites",
+    imageUrl: "/assets/images/civil_construction.jpg",
+    caption: "Structural steel reinforcement tying and foundational slab preparation adhering to site safety gear standards.",
     isIllustrative: true
   }
 ];

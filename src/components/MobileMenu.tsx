@@ -13,7 +13,6 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
   const location = useLocation();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  // Lock body scroll when mobile menu is active
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -26,7 +25,6 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
     };
   }, [isOpen]);
 
-  // Close on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
@@ -37,7 +35,6 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Close if window is resized to desktop width
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 1024 && isOpen) {
@@ -55,36 +52,33 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
       role="dialog"
       aria-modal="true"
       aria-label="Mobile Navigation Menu"
-      className="fixed inset-0 z-50 flex flex-col bg-[#0A1C2E] text-white lg:hidden overflow-y-auto animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex flex-col bg-[#FAF9F6] text-[#0F2D4A] lg:hidden overflow-y-auto"
     >
-      {/* Top bar inside menu */}
-      <div className="flex items-center justify-between px-4 sm:px-6 py-2.5 sm:py-3.5 border-b border-white/10 bg-[#06121E]">
+      {/* Top Bar inside Mobile Drawer */}
+      <div className="flex items-center justify-between px-4 sm:px-6 py-2.5 sm:py-3 border-b border-slate-200 bg-white">
         <Link to="/" onClick={onClose} className="flex items-center">
-          <div className="bg-white px-2 py-0.5 rounded shadow-xs flex items-center justify-center">
-            <img
-              src={companyConfig.headerLogoPath}
-              alt={companyConfig.legalName}
-              className="h-10 w-auto max-w-[130px] object-contain"
-            />
-          </div>
+          <img
+            src={companyConfig.headerLogoPath}
+            alt={companyConfig.legalName}
+            className="h-10 w-auto max-w-[136px] object-contain"
+          />
         </Link>
 
-        {/* Close Button: Min 44x44px touch target */}
         <button
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Close navigation menu"
-          className="flex items-center justify-center min-w-[44px] min-h-[44px] p-2.5 rounded-md text-white hover:text-[#BD9141] hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BD9141]"
+          className="flex items-center justify-center min-w-[44px] min-h-[44px] p-2.5 rounded-lg bg-[#F3F1EB] text-[#0F2D4A] hover:bg-[#E8E4DA] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8862D]"
         >
           <X className="w-6 h-6" />
         </button>
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex-1 px-5 py-6 space-y-1">
-        <p className="px-3 text-[11px] font-semibold uppercase tracking-widest text-[#BD9141] mb-2">
-          Navigation
+      <nav className="flex-1 px-5 py-6 space-y-1.5" aria-label="Mobile Navigation">
+        <p className="px-3 text-[11px] font-semibold uppercase tracking-widest text-[#9A6E20] mb-3">
+          Explore RSPM Infrastructure
         </p>
         {navigationItems.map((item) => {
           const isActive = location.pathname === item.href;
@@ -93,60 +87,64 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
               key={item.href}
               to={item.href}
               onClick={onClose}
-              className={`flex items-center justify-between px-3 py-3 rounded-lg text-base font-medium transition-all ${
+              className={`flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-medium transition-all ${
                 isActive
-                  ? "bg-[#102C46] text-[#BD9141] font-semibold pl-4 border-l-2 border-[#BD9141]"
-                  : "text-white/85 hover:text-white hover:bg-white/5"
+                  ? "bg-white text-[#0F2D4A] font-semibold shadow-sm border-l-4 border-[#B8862D]"
+                  : "text-[#334155] hover:text-[#0F2D4A] hover:bg-white/80"
               }`}
             >
               <span>{item.name}</span>
-              <ArrowRight className={`w-4 h-4 transition-transform ${isActive ? "text-[#BD9141] translate-x-1" : "text-white/30"}`} />
+              <ArrowRight
+                className={`w-4 h-4 transition-transform ${
+                  isActive ? "text-[#B8862D] translate-x-0.5" : "text-slate-400"
+                }`}
+              />
             </Link>
           );
         })}
 
-        {/* CTA Button */}
-        <div className="pt-4 mt-2 border-t border-white/10">
+        {/* Primary CTA */}
+        <div className="pt-5 mt-3 border-t border-slate-200/80">
           <Link
             to={ctaButton.href}
             onClick={onClose}
-            className="flex items-center justify-center gap-2 w-full py-3.5 px-4 bg-[#BD9141] hover:bg-[#D8B66A] text-[#0A1C2E] font-semibold text-sm rounded-lg shadow-md transition-colors"
+            className="flex items-center justify-center gap-2 w-full py-3.5 px-4 bg-[#0F2D4A] hover:bg-[#163E64] text-white font-semibold text-sm uppercase tracking-wider rounded-xl shadow-md transition-colors"
           >
             <span>{ctaButton.name}</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 text-[#E4C578]" />
           </Link>
         </div>
       </nav>
 
       {/* Direct Contact Tray */}
-      <div className="p-5 bg-[#06121E] border-t border-white/10 space-y-3">
-        <div className="flex items-center gap-2 text-xs text-white/70">
-          <ShieldCheck className="w-4 h-4 text-[#BD9141]" />
-          <span>Active RoC Mumbai Reg: {companyConfig.registrationNumber}</span>
+      <div className="p-5 bg-white border-t border-slate-200 space-y-3.5">
+        <div className="flex items-center gap-2 text-xs text-[#526071]">
+          <ShieldCheck className="w-4 h-4 text-[#B8862D] shrink-0" />
+          <span>RoC Mumbai Reg: {companyConfig.registrationNumber} · Active</span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 pt-1">
+        <div className="grid grid-cols-2 gap-2.5">
           <a
             href={`tel:${companyConfig.primaryPhone}`}
-            className="flex items-center justify-center gap-2 py-2.5 px-3 bg-white/5 hover:bg-white/10 rounded-lg text-xs font-medium text-white transition-colors"
+            className="flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-3 bg-[#0F2D4A] hover:bg-[#163E64] rounded-xl text-xs font-semibold text-white transition-colors"
           >
-            <Phone className="w-3.5 h-3.5 text-[#BD9141]" />
-            <span>Call Us</span>
+            <Phone className="w-3.5 h-3.5 text-[#E4C578]" />
+            <span>Call Now</span>
           </a>
 
           <a
             href={`${companyConfig.whatsappLink}?text=${encodeURIComponent(companyConfig.prefilledWhatsAppMessage)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 py-2.5 px-3 bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 rounded-lg text-xs font-medium text-[#25D366] transition-colors"
+            className="flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-3 bg-[#20B358] hover:bg-[#1B9C4C] rounded-xl text-xs font-semibold text-white transition-colors"
           >
             <MessageSquare className="w-3.5 h-3.5" />
             <span>WhatsApp</span>
           </a>
         </div>
 
-        <div className="flex items-start gap-2 pt-2 text-[11px] text-white/50">
-          <MapPin className="w-3.5 h-3.5 text-[#BD9141] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2 pt-1 text-[11px] text-[#526071]">
+          <MapPin className="w-3.5 h-3.5 text-[#B8862D] shrink-0 mt-0.5" />
           <span>Vasai, Thane, Maharashtra – 401208</span>
         </div>
       </div>

@@ -8,7 +8,7 @@ interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
 
 /**
  * Resilient image component with zero-broken-image fallback.
- * Renders a stylized architectural placeholder if an image fails to load.
+ * Renders a light architectural placeholder if an image fails to load.
  */
 export const SafeImage: React.FC<SafeImageProps> = ({
   src,
@@ -23,19 +23,15 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   if (hasError || !src) {
     return (
       <div
-        className={`w-full h-full flex flex-col items-center justify-center bg-[#0A1C2E] text-white p-6 relative overflow-hidden ${containerClassName}`}
-        style={{
-          backgroundImage: `radial-gradient(rgba(189, 145, 65, 0.25) 1px, transparent 1px)`,
-          backgroundSize: "24px 24px"
-        }}
+        className={`w-full h-full flex flex-col items-center justify-center bg-[#EEF2F6] text-[#0F2D4A] p-6 relative overflow-hidden bg-architectural-dots ${containerClassName}`}
       >
-        <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-2.5 border border-[#BD9141]/40 shadow-sm">
-          <Building2 className="w-6 h-6 text-[#BD9141]" />
+        <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-2.5 border border-[#B8862D]/40 shadow-sm">
+          <Building2 className="w-6 h-6 text-[#B8862D]" />
         </div>
-        <p className="text-xs font-heading font-semibold text-white/90 text-center max-w-[220px] leading-tight">
+        <p className="text-xs font-heading font-semibold text-[#0F2D4A] text-center max-w-[220px] leading-tight">
           {fallbackTitle || alt || "RSPM Infrastructure"}
         </p>
-        <span className="text-[10px] text-[#BD9141] uppercase tracking-wider mt-1 font-medium">
+        <span className="text-[10px] text-[#9A6E20] uppercase tracking-wider mt-1 font-medium">
           Architectural Visualization
         </span>
       </div>

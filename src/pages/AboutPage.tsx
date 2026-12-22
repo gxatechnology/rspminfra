@@ -6,17 +6,13 @@ import {
   Target,
   Compass,
   CheckCircle2,
-  Users,
-  FileText,
-  MapPin,
-  Calendar,
-  ArrowRight,
-  Sparkles
+  ArrowRight
 } from "lucide-react";
 import { companyConfig } from "../config/company";
 import { PageHero } from "../components/PageHero";
 import { SectionHeading } from "../components/SectionHeading";
 import { SafeImage } from "../components/SafeImage";
+import { Reveal, StaggerGrid, StaggerItem } from "../components/MotionPrimitives";
 
 export const AboutPage: React.FC = () => {
   const coreValues = [
@@ -30,24 +26,23 @@ export const AboutPage: React.FC = () => {
     },
     {
       title: "Accountability",
-      desc: "Taking active ownership of project milestones, site safety requirements, and milestone commitments."
+      desc: "Taking active ownership of project milestones, site safety requirements, and delivery commitments."
     },
     {
       title: "Collaboration",
-      desc: "Working in close, respectful alignment with clients, architects, regulatory advisors, and specialized trades."
+      desc: "Working in close alignment with clients, architects, structural consultants, and specialized trades."
     },
     {
       title: "Continuous Improvement",
-      desc: "Embracing modern construction methodologies, proactive site coordination techniques, and safety protocols."
+      desc: "Adopting modern construction methodologies, proactive site coordination workflows, and rigorous safety protocols."
     }
   ];
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      {/* Page Hero */}
       <PageHero
         title="About RSPM Infrastructure"
-        subtitle="A corporate construction and civil engineering enterprise dedicated to structural durability, responsible planning, and collaborative development across Maharashtra."
+        subtitle="A Mumbai & Maharashtra-based construction and civil engineering enterprise dedicated to structural durability, responsible planning, and collaborative development."
         badge="WHO WE ARE"
         breadcrumbs={[{ name: "About Us" }]}
       />
@@ -56,186 +51,193 @@ export const AboutPage: React.FC = () => {
       <section className="py-16 sm:py-24 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#BD9141] mb-2.5">
-                <span className="w-4 h-[1.5px] bg-[#BD9141]" />
+            <Reveal>
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#9A6E20] mb-3">
+                <span className="w-5 h-[1.5px] bg-[#B8862D]" />
                 <span>OUR BACKGROUND</span>
               </div>
 
-              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0A1C2E] leading-tight mb-6">
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2D4A] leading-tight mb-6">
                 Dedicated to Structural Integrity and Measured Growth
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-[#596675] leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#526071] leading-relaxed">
                 <p>
-                  <strong>RSPM Infrastructure Private Limited</strong> is an Indian corporate enterprise incorporated under the Companies Act and registered with the Registrar of Companies (RoC Mumbai). Headquartered in Vasai, Thane, Maharashtra, the enterprise is structured to provide residential construction, commercial structures, infrastructure development, and civil contracting services.
+                  <strong className="text-[#0F2D4A]">{companyConfig.legalName}</strong> is an Indian corporate enterprise incorporated under the Companies Act and registered with the Registrar of Companies (RoC Mumbai). Headquartered in Vasai, Thane, Maharashtra, the company is structured to execute residential construction, commercial buildings, infrastructure development, redevelopment, and civil contracting works.
                 </p>
                 <p>
-                  Built upon the foundational ethos of <em>"Building Tomorrow, Together,"</em> our company unites sound construction principles with attentive project coordination. We recognize that enduring structures are the outcome of thorough ground preparation, disciplined structural engineering, and honest communication with clients and partners.
+                  Guided by our ethos of <em>"Building Tomorrow, Together,"</em> we unite disciplined civil engineering practices with attentive project coordination. Enduring structures require sound ground preparation, accurate structural execution, and transparent communication at every stage.
                 </p>
                 <p>
-                  Our planned operational scope encompasses residential developments, commercial workspaces, and regional civil infrastructure, prioritizing structural durability, safety, and long-term client value.
+                  Our operational focus covers residential complexes, commercial workspaces, renovation projects, and urban infrastructure across Mumbai, Thane, and Maharashtra — prioritizing durability, workplace safety, and long-term asset value.
                 </p>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-slate-100 flex items-center gap-6 text-xs text-slate-500">
+              <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-5 text-xs text-[#475569]">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#BD9141]" />
-                  <span>CIN: {companyConfig.cin}</span>
+                  <ShieldCheck className="w-4 h-4 text-[#B8862D] shrink-0" />
+                  <span>CIN: <strong className="font-mono text-[#0F2D4A]">{companyConfig.cin}</strong></span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Building className="w-4 h-4 text-[#BD9141]" />
+                  <Building className="w-4 h-4 text-[#B8862D] shrink-0" />
                   <span>Registered in Maharashtra, India</span>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Visual Column */}
-            <div className="relative">
-              <div className="rounded-xl overflow-hidden shadow-xl aspect-[4/3] bg-slate-100 border border-slate-200">
+            <Reveal delay={0.12} className="relative">
+              <div className="hidden sm:block absolute -top-3 -right-3 w-40 h-40 border-2 border-[#B8862D]/30 rounded-2xl pointer-events-none" />
+
+              <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/3] bg-slate-100 border border-slate-200">
                 <SafeImage
-                  src="/assets/images/civil_construction.jpg"
-                  alt="Architectural planning and structural engineering"
+                  src="/assets/images/who_we_are_civil.jpg"
+                  alt="Mumbai coastal civil infrastructure and urban skyline at golden hour"
                   className="w-full h-full object-cover"
                   fallbackTitle="Civil Engineering & Infrastructure Planning"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2D4A]/45 via-transparent to-transparent pointer-events-none" />
               </div>
-              <div className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 bg-[#0A1C2E] text-white p-5 rounded-lg border border-white/10 shadow-lg max-w-xs">
-                <p className="text-xs uppercase tracking-wider text-[#BD9141] font-semibold">Corporate Motto</p>
-                <p className="font-heading font-bold text-sm sm:text-base mt-1 text-white">
+
+              <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-5 bg-white/95 backdrop-blur-md text-[#0F2D4A] p-4 sm:p-5 rounded-xl border border-slate-200 shadow-lg max-w-xs">
+                <p className="text-[10px] uppercase tracking-widest text-[#9A6E20] font-semibold">
+                  Corporate Motto
+                </p>
+                <p className="font-heading font-bold text-sm sm:text-base mt-1 text-[#0F2D4A]">
                   "{companyConfig.tagline}"
                 </p>
               </div>
-            </div>
-
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* SECTION 2: VISION & MISSION */}
-      <section className="py-16 sm:py-24 bg-[#F8F7F4]">
+      <section className="py-16 sm:py-24 bg-[#FAF9F6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="PURPOSE & DIRECTION"
-            title="Vision & Mission"
-            subtitle="Guiding our operational standards, project execution, and client relationships."
-            align="center"
-          />
+          <Reveal>
+            <SectionHeading
+              label="PURPOSE & DIRECTION"
+              title="Vision & Mission"
+              subtitle="Guiding our operational standards, engineering execution, and client relationships."
+              align="center"
+            />
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            
-            {/* Vision Card */}
-            <div className="bg-white p-8 sm:p-10 rounded-xl border border-slate-200 shadow-sm relative flex flex-col">
-              <div className="w-12 h-12 rounded-lg bg-[#0A1C2E] text-[#BD9141] flex items-center justify-center mb-6">
-                <Target className="w-6 h-6" />
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <StaggerItem className="h-full">
+              <div className="card-elevated h-full bg-white p-8 sm:p-10 rounded-2xl border border-slate-200/90 shadow-sm relative flex flex-col">
+                <div className="w-12 h-12 rounded-xl bg-[#F8F0DC] text-[#9A6E20] border border-[#B8862D]/25 flex items-center justify-center mb-6">
+                  <Target className="w-6 h-6" />
+                </div>
+
+                <h3 className="font-heading text-xl font-bold text-[#0F2D4A] mb-3">
+                  Our Vision
+                </h3>
+
+                <blockquote className="text-base sm:text-lg font-medium text-[#0F2D4A] leading-relaxed italic border-l-2 border-[#B8862D] pl-4 py-1 flex-1">
+                  "To contribute to thoughtfully planned, durable and responsible built environments."
+                </blockquote>
+
+                <p className="mt-4 text-xs sm:text-sm text-[#526071] leading-relaxed">
+                  Shaping residential, commercial, and civic structures across Maharashtra that stand resilient across decades through disciplined planning.
+                </p>
               </div>
+            </StaggerItem>
 
-              <h3 className="font-heading text-xl font-bold text-[#0A1C2E] mb-3">
-                Our Vision
-              </h3>
+            <StaggerItem className="h-full">
+              <div className="card-elevated h-full bg-white p-8 sm:p-10 rounded-2xl border border-slate-200/90 shadow-sm relative flex flex-col">
+                <div className="w-12 h-12 rounded-xl bg-[#E8EFF6] text-[#0F2D4A] border border-[#0F2D4A]/15 flex items-center justify-center mb-6">
+                  <Compass className="w-6 h-6" />
+                </div>
 
-              <blockquote className="text-base sm:text-lg font-medium text-[#102C46] leading-relaxed italic border-l-2 border-[#BD9141] pl-4 py-1 flex-1">
-                "To contribute to thoughtfully planned, durable and responsible built environments."
-              </blockquote>
+                <h3 className="font-heading text-xl font-bold text-[#0F2D4A] mb-3">
+                  Our Mission
+                </h3>
 
-              <p className="mt-4 text-xs sm:text-sm text-[#596675] leading-relaxed">
-                Aiming to shape human spaces and community infrastructures that stand resilient across decades through measured architectural care.
-              </p>
-            </div>
+                <blockquote className="text-base sm:text-lg font-medium text-[#0F2D4A] leading-relaxed italic border-l-2 border-[#B8862D] pl-4 py-1 flex-1">
+                  "To approach construction and infrastructure work through careful planning, quality-conscious execution and collaborative relationships."
+                </blockquote>
 
-            {/* Mission Card */}
-            <div className="bg-white p-8 sm:p-10 rounded-xl border border-slate-200 shadow-sm relative flex flex-col">
-              <div className="w-12 h-12 rounded-lg bg-[#0A1C2E] text-[#BD9141] flex items-center justify-center mb-6">
-                <Compass className="w-6 h-6" />
+                <p className="mt-4 text-xs sm:text-sm text-[#526071] leading-relaxed">
+                  Translating client requirements into dependable physical assets while maintaining transparent milestone coordination at every step.
+                </p>
               </div>
-
-              <h3 className="font-heading text-xl font-bold text-[#0A1C2E] mb-3">
-                Our Mission
-              </h3>
-
-              <blockquote className="text-base sm:text-lg font-medium text-[#102C46] leading-relaxed italic border-l-2 border-[#BD9141] pl-4 py-1 flex-1">
-                "To approach construction and infrastructure work through careful planning, quality-conscious execution and collaborative relationships."
-              </blockquote>
-
-              <p className="mt-4 text-xs sm:text-sm text-[#596675] leading-relaxed">
-                Translating client requirements into high-value tangible assets while maintaining transparent milestone coordination at every step.
-              </p>
-            </div>
-
-          </div>
+            </StaggerItem>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* SECTION 3: CORE VALUES */}
       <section className="py-16 sm:py-24 bg-white border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="FOUNDATIONAL PILLARS"
-            title="Our Core Values"
-            subtitle="The five principles that define how we build, how we operate, and how we coordinate with every client."
-            align="center"
-          />
+          <Reveal>
+            <SectionHeading
+              label="FOUNDATIONAL PILLARS"
+              title="Our Core Values"
+              subtitle="Five principles that define how we build, how we operate, and how we collaborate with every client."
+              align="center"
+            />
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {coreValues.map((val, idx) => (
-              <div
-                key={idx}
-                className="bg-[#F8F7F4] p-6 sm:p-8 rounded-lg border border-slate-200/80 hover:border-[#BD9141]/40 transition-colors flex flex-col"
-              >
-                <div className="flex items-center gap-2 mb-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#BD9141]" />
-                  <h3 className="font-heading font-bold text-lg text-[#0A1C2E]">
-                    {val.title}
-                  </h3>
+              <StaggerItem key={idx} className="h-full">
+                <div className="card-elevated h-full bg-[#FAF9F6] p-6 sm:p-8 rounded-2xl border border-slate-200/80 hover:border-[#B8862D]/50 transition-colors flex flex-col">
+                  <div className="flex items-center gap-2.5 mb-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#B8862D] shrink-0" />
+                    <h3 className="font-heading font-bold text-lg text-[#0F2D4A]">
+                      {val.title}
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#526071] leading-relaxed">
+                    {val.desc}
+                  </p>
                 </div>
-                <p className="text-xs sm:text-sm text-[#596675] leading-relaxed">
-                  {val.desc}
-                </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* SECTION 4: LEADERSHIP */}
-      <section className="py-16 sm:py-24 bg-[#F8F7F4]">
+      <section className="py-16 sm:py-24 bg-[#EEF2F6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="BOARD OF DIRECTORS"
-            title="Corporate Leadership"
-            subtitle="Guided by our founding directors with a commitment to responsible governance and professional construction delivery."
-            align="center"
-          />
+          <Reveal>
+            <SectionHeading
+              label="BOARD OF DIRECTORS"
+              title="Corporate Leadership"
+              subtitle="Guided by our founding directors with a commitment to responsible governance and professional construction delivery."
+              align="center"
+            />
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
             {companyConfig.directors.map((director, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-xl border border-slate-200 p-8 shadow-sm flex flex-col items-center text-center"
-              >
-                {/* Elegant Initials Silhouette Frame per instructions */}
-                <div className="w-24 h-24 rounded-full bg-[#0A1C2E] text-[#BD9141] font-heading font-bold text-2xl flex items-center justify-center mb-5 border-2 border-[#BD9141]/40 shadow-inner">
-                  {director.initials}
+              <StaggerItem key={idx}>
+                <div className="card-elevated bg-white rounded-2xl border border-slate-200/90 p-8 shadow-sm flex flex-col items-center text-center">
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#0F2D4A] to-[#1B4974] text-[#E4C578] font-heading font-bold text-xl flex items-center justify-center mb-5 border-2 border-[#B8862D]/40 shadow-md">
+                    {director.initials}
+                  </div>
+
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F8F0DC] text-[11px] uppercase tracking-wider text-[#9A6E20] font-semibold mb-2">
+                    {director.role}
+                  </span>
+
+                  <h3 className="font-heading font-bold text-lg sm:text-xl text-[#0F2D4A] mb-1.5">
+                    {director.name}
+                  </h3>
+
+                  <p className="text-xs text-[#526071] leading-relaxed">
+                    {companyConfig.legalName}
+                  </p>
                 </div>
-
-                <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#BD9141] font-semibold mb-1">
-                  <span>{director.role}</span>
-                </div>
-
-                <h3 className="font-heading font-bold text-lg sm:text-xl text-[#0A1C2E] mb-2">
-                  {director.name}
-                </h3>
-
-                <p className="text-xs text-[#596675] leading-relaxed">
-                  {companyConfig.legalName}
-                </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
-          <p className="text-center text-xs text-slate-500 mt-8 max-w-md mx-auto">
-            Corporate appointments registered with the Ministry of Corporate Affairs, RoC Mumbai.
+          <p className="text-center text-xs text-[#526071] mt-8 max-w-md mx-auto">
+            Corporate appointments registered with the Ministry of Corporate Affairs, {companyConfig.roc}.
           </p>
         </div>
       </section>
@@ -243,77 +245,81 @@ export const AboutPage: React.FC = () => {
       {/* SECTION 5: CORPORATE INFORMATION TABLE */}
       <section className="py-16 sm:py-24 bg-white border-t border-slate-200/80">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="STATUTORY PARTICULARS"
-            title="Corporate & Legal Registration"
-            subtitle="Official corporate registration details for statutory compliance and client verification."
-            align="center"
-          />
+          <Reveal>
+            <SectionHeading
+              label="STATUTORY PARTICULARS"
+              title="Corporate & Legal Registration"
+              subtitle="Official corporate registration details for statutory compliance and client verification."
+              align="center"
+            />
+          </Reveal>
 
-          <div className="bg-[#F8F7F4] rounded-xl border border-slate-200 overflow-hidden shadow-sm">
-            <dl className="divide-y divide-slate-200/90 text-sm">
-              <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4 bg-white">
-                <dt className="font-semibold text-[#0A1C2E]">Company Name</dt>
-                <dd className="mt-1 text-[#596675] sm:col-span-2 sm:mt-0 font-medium">
-                  {companyConfig.legalName}
-                </dd>
-              </div>
+          <Reveal delay={0.08}>
+            <div className="bg-[#FAF9F6] rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+              <dl className="divide-y divide-slate-200/90 text-sm">
+                <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4 bg-white">
+                  <dt className="font-semibold text-[#0F2D4A]">Company Name</dt>
+                  <dd className="mt-1 text-[#475569] sm:col-span-2 sm:mt-0 font-medium">
+                    {companyConfig.legalName}
+                  </dd>
+                </div>
 
-              <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4">
-                <dt className="font-semibold text-[#0A1C2E]">Corporate Identification Number (CIN)</dt>
-                <dd className="mt-1 sm:col-span-2 sm:mt-0 font-mono text-[#0A1C2E] font-medium">
-                  {companyConfig.cin}
-                </dd>
-              </div>
+                <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                  <dt className="font-semibold text-[#0F2D4A]">Corporate Identification Number (CIN)</dt>
+                  <dd className="mt-1 sm:col-span-2 sm:mt-0 font-mono text-[#0F2D4A] font-semibold">
+                    {companyConfig.cin}
+                  </dd>
+                </div>
 
-              <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4 bg-white">
-                <dt className="font-semibold text-[#0A1C2E]">Registration Number</dt>
-                <dd className="mt-1 text-[#596675] sm:col-span-2 sm:mt-0 font-mono">
-                  {companyConfig.registrationNumber}
-                </dd>
-              </div>
+                <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4 bg-white">
+                  <dt className="font-semibold text-[#0F2D4A]">Registration Number</dt>
+                  <dd className="mt-1 text-[#475569] sm:col-span-2 sm:mt-0 font-mono">
+                    {companyConfig.registrationNumber}
+                  </dd>
+                </div>
 
-              <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4">
-                <dt className="font-semibold text-[#0A1C2E]">Incorporation Date</dt>
-                <dd className="mt-1 text-[#596675] sm:col-span-2 sm:mt-0">
-                  {companyConfig.incorporationDate}
-                </dd>
-              </div>
+                <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                  <dt className="font-semibold text-[#0F2D4A]">Incorporation Date</dt>
+                  <dd className="mt-1 text-[#475569] sm:col-span-2 sm:mt-0">
+                    {companyConfig.incorporationDate}
+                  </dd>
+                </div>
 
-              <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4 bg-white">
-                <dt className="font-semibold text-[#0A1C2E]">Company Category & Status</dt>
-                <dd className="mt-1 text-[#596675] sm:col-span-2 sm:mt-0 flex items-center gap-2">
-                  <span>{companyConfig.companyType}</span>
-                  <span className="text-slate-300">·</span>
-                  <span className="text-emerald-700 font-semibold">{companyConfig.companyStatus}</span>
-                </dd>
-              </div>
+                <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4 bg-white">
+                  <dt className="font-semibold text-[#0F2D4A]">Company Category &amp; Status</dt>
+                  <dd className="mt-1 text-[#475569] sm:col-span-2 sm:mt-0 flex items-center gap-2">
+                    <span>{companyConfig.companyType}</span>
+                    <span className="text-slate-300">·</span>
+                    <span className="text-emerald-700 font-semibold">{companyConfig.companyStatus}</span>
+                  </dd>
+                </div>
 
-              <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4">
-                <dt className="font-semibold text-[#0A1C2E]">Registrar of Companies</dt>
-                <dd className="mt-1 text-[#596675] sm:col-span-2 sm:mt-0">
-                  {companyConfig.roc}
-                </dd>
-              </div>
+                <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                  <dt className="font-semibold text-[#0F2D4A]">Registrar of Companies</dt>
+                  <dd className="mt-1 text-[#475569] sm:col-span-2 sm:mt-0">
+                    {companyConfig.roc}
+                  </dd>
+                </div>
 
-              <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4 bg-white">
-                <dt className="font-semibold text-[#0A1C2E]">Registered Office Address</dt>
-                <dd className="mt-1 text-[#596675] sm:col-span-2 sm:mt-0 leading-relaxed">
-                  {companyConfig.registeredOffice.fullFormatted}
-                </dd>
-              </div>
-            </dl>
-          </div>
+                <div className="px-6 py-4 sm:grid sm:grid-cols-3 sm:gap-4 bg-white">
+                  <dt className="font-semibold text-[#0F2D4A]">Registered Office Address</dt>
+                  <dd className="mt-1 text-[#475569] sm:col-span-2 sm:mt-0 leading-relaxed">
+                    {companyConfig.registeredOffice.fullFormatted}
+                  </dd>
+                </div>
+              </dl>
+            </div>
 
-          <div className="mt-10 text-center">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#0A1C2E] bg-[#BD9141] hover:bg-[#D8B66A] rounded-md shadow-sm transition-colors"
-            >
-              <span>Connect with Our Leadership</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+            <div className="mt-10 text-center">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#0F2D4A] hover:bg-[#163E64] rounded-xl shadow-sm transition-colors"
+              >
+                <span>Connect with Our Team</span>
+                <ArrowRight className="w-4 h-4 text-[#E4C578]" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

@@ -1,13 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { motion } from "motion/react";
 import {
   ArrowRight,
   ShieldCheck,
-  Building2,
-  HardHat,
-  Home,
-  Layers,
-  CheckCircle2,
   Phone,
   MessageSquare,
   MapPin,
@@ -15,7 +11,9 @@ import {
   Compass,
   FileText,
   Clock,
-  Award
+  Award,
+  Building2,
+  CheckCircle2
 } from "lucide-react";
 import { companyConfig } from "../config/company";
 import { servicesData } from "../config/services";
@@ -25,6 +23,7 @@ import { ServiceCard } from "../components/ServiceCard";
 import { ProjectCard } from "../components/ProjectCard";
 import { ProjectsEmptyState } from "../components/ProjectsEmptyState";
 import { SafeImage } from "../components/SafeImage";
+import { Reveal, StaggerGrid, StaggerItem } from "../components/MotionPrimitives";
 
 export const HomePage: React.FC = () => {
   const approachFeatures = [
@@ -35,17 +34,17 @@ export const HomePage: React.FC = () => {
     },
     {
       title: "Quality-Focused Execution",
-      desc: "Strict adherence to construction standards, recommended building specifications, and diligent on-site coordination.",
+      desc: "Strict adherence to construction standards, verified building specifications, and diligent on-site supervision.",
       icon: Award
     },
     {
       title: "Clear Communication",
-      desc: "Transparent coordination between stakeholders, contractors, and clients throughout every milestone of execution.",
+      desc: "Transparent coordination between owners, consultants, contractors, and clients at every project milestone.",
       icon: FileText
     },
     {
       title: "Long-Term Value",
-      desc: "Building enduring assets with high structural longevity, low maintenance requirements, and responsible craftsmanship.",
+      desc: "Delivering resilient structures engineered for durability, functional efficiency, and lasting asset strength.",
       icon: Clock
     }
   ];
@@ -53,27 +52,31 @@ export const HomePage: React.FC = () => {
   const sectors = [
     {
       title: "Residential Development",
-      desc: "Modern multi-storey residences, gated residential layouts, and custom private residences.",
+      desc: "Modern multi-storey apartment complexes, residential buildings, and thoughtfully planned urban living spaces.",
       image: "/assets/images/residential.jpg",
-      link: "/services#residential-construction"
+      link: "/services#residential-construction",
+      tag: "Housing & Apartments"
     },
     {
       title: "Commercial Workspaces",
-      desc: "Office parks, corporate facilities, retail showrooms, and multi-tenant commercial structures.",
+      desc: "Corporate office towers, retail plazas, business centers, and durable commercial infrastructure.",
       image: "/assets/images/commercial.jpg",
-      link: "/services#commercial-construction"
+      link: "/services#commercial-construction",
+      tag: "Offices & Retail"
     },
     {
       title: "Civil Infrastructure",
-      desc: "Paved regional accessways, stormwater drainage, site servicing, and structural civil networks.",
+      desc: "Access roads, stormwater drainage, utility networks, earthworks, and regional site servicing.",
       image: "/assets/images/infrastructure.jpg",
-      link: "/services#infrastructure-development"
+      link: "/services#infrastructure-development",
+      tag: "Roads & Utilities"
     },
     {
       title: "Structural Engineering",
-      desc: "Heavy RCC frames, deep piling foundations, structural steel, and specialized site works.",
+      desc: "Reinforced cement concrete (RCC) framing, deep foundations, steel fabrication, and civil contracting.",
       image: "/assets/images/structural.jpg",
-      link: "/services#civil-construction"
+      link: "/services#civil-construction",
+      tag: "RCC & Contracting"
     }
   ];
 
@@ -81,386 +84,465 @@ export const HomePage: React.FC = () => {
     {
       step: "01",
       title: "Initial Consultation",
-      desc: "We discuss your project vision, site conditions, zoning parameters, and programmatic requirements."
+      desc: "Evaluating your project vision, site parameters, municipal guidelines, and structural requirements."
     },
     {
       step: "02",
       title: "Project Planning",
-      desc: "Developing structural blueprints, material specifications, realistic milestone timelines, and budget frameworks."
+      desc: "Preparing technical execution schedules, material specifications, milestone plans, and coordination workflows."
     },
     {
       step: "03",
       title: "Construction & Coordination",
-      desc: "Disciplined ground execution, vendor orchestration, material quality inspections, and regular progress reviews."
+      desc: "Disciplined ground execution, quality inspections, contractor supervision, and safety-first site oversight."
     },
     {
       step: "04",
       title: "Review & Handover",
-      desc: "Comprehensive quality checks, structural testing sign-offs, punch-list resolutions, and formal project handover."
+      desc: "Thorough structural verification, finishing checks, punch-list closure, and structured project handover."
     }
   ];
 
   return (
-    <div className="flex flex-col min-h-screen">
-      
-      {/* SECTION 1: HERO BANNER */}
-      <section className="relative flex items-center justify-center bg-[#0A1C2E] text-white overflow-hidden">
-        {/* Background Architectural Image */}
-        <div className="absolute inset-0 z-0">
-          <SafeImage
-            src="/assets/images/hero_architecture.jpg"
-            alt="Modern architectural infrastructure"
-            className="w-full h-full object-cover object-center scale-105"
-            containerClassName="w-full h-full"
-          />
-          {/* Deep Navy Gradient Scrim Overlay for optimal legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1C2E]/95 via-[#0A1C2E]/85 to-[#0A1C2E]/65" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C2E] via-transparent to-[#0A1C2E]/50" />
-        </div>
+    <div className="flex flex-col min-h-screen bg-[#FAF9F6]">
+      {/* SECTION 1: SUNLIT ARCHITECTURAL HERO */}
+      <section className="relative bg-gradient-to-br from-[#FAF9F6] via-white to-[#EEF3F8] overflow-hidden border-b border-slate-200/90">
+        {/* Subtle Architectural Blueprint Grid */}
+        <div className="absolute inset-0 bg-architectural-grid opacity-80 pointer-events-none" />
+        {/* Warm Soft Sunlit Glow */}
+        <div className="absolute -top-24 right-0 w-[34rem] h-[34rem] bg-[#B8862D]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 -left-24 w-[26rem] h-[26rem] bg-[#1F5282]/8 rounded-full blur-3xl pointer-events-none" />
 
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 lg:pt-18 pb-12 sm:pb-16 lg:pb-20 w-full">
-          <div className="max-w-3xl">
-            {/* Tagline / Subtitle Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-white/10 backdrop-blur-sm border border-white/15 text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#BD9141] mb-4 sm:mb-5 max-w-full">
-              <span className="w-2 h-2 rounded-full bg-[#BD9141] shrink-0" />
-              <span className="leading-snug break-words">{companyConfig.tagline}</span>
-            </div>
-
-            {/* Main Headline with clamp and improved line breaks */}
-            <h1
-              className="font-heading font-extrabold tracking-tight text-white leading-[1.18] sm:leading-[1.16] mb-3.5 sm:mb-5"
-              style={{
-                fontSize: "clamp(1.95rem, 5.2vw + 0.65rem, 2.85rem)",
-                textWrap: "balance"
-              }}
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Editorial Content (6 cols) */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6"
             >
-              Building Strong Foundations.{" "}
-              <span className="text-[#BD9141] block mt-1 sm:mt-1.5">
-                Creating a Better Tomorrow.
-              </span>
-            </h1>
-
-            {/* Supporting Copy */}
-            <p className="text-sm sm:text-base lg:text-lg text-slate-200/95 leading-relaxed mb-5 sm:mb-7 max-w-2xl">
-              RSPM Infrastructure Private Limited brings a dedicated approach to construction, infrastructure and development, with a focus on quality, planning and long-term value.
-            </p>
-
-            {/* CTA Buttons - stacked full-width on mobile, auto width on tablet/desktop */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
-              <Link
-                to="/services"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#0A1C2E] bg-[#BD9141] hover:bg-[#D8B66A] rounded-md shadow-lg shadow-[#BD9141]/20 transition-all hover:translate-y-[-1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#BD9141]"
-              >
-                <span>Explore Our Services</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-
-              <Link
-                to="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-md backdrop-blur-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <span>Contact Our Team</span>
-              </Link>
-            </div>
-
-            {/* Trust Markers Bar */}
-            <div className="mt-6 sm:mt-10 pt-5 sm:pt-7 border-t border-white/15 flex flex-wrap items-center gap-4 sm:gap-10 text-xs text-slate-300">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#BD9141] shrink-0" />
-                <span>Incorporated under Companies Act (RoC Mumbai)</span>
+              {/* Brand Eyebrow Pill */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#B8862D]/30 shadow-xs text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#9A6E20] mb-5">
+                <span className="w-2 h-2 rounded-full bg-[#B8862D] shrink-0" />
+                <span>{companyConfig.tagline}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#BD9141] shrink-0" />
-                <span>Maharashtra – 401208, India</span>
+
+              {/* Headline */}
+              <h1
+                className="font-heading font-extrabold tracking-tight text-[#0F2D4A] leading-[1.12] mb-5"
+                style={{
+                  fontSize: "clamp(2rem, 4.2vw + 0.7rem, 3.35rem)",
+                  textWrap: "balance"
+                }}
+              >
+                Building Strong Foundations.{" "}
+                <span className="text-[#9A6E20] block mt-1">
+                  Creating a Better Tomorrow.
+                </span>
+              </h1>
+
+              {/* Supporting Copy */}
+              <p className="text-sm sm:text-base lg:text-lg text-[#526071] leading-relaxed mb-7 max-w-xl">
+                <strong className="font-semibold text-[#0F2D4A]">RSPM Infrastructure Private Limited</strong> delivers disciplined residential, commercial, civil contracting, and urban infrastructure construction across Mumbai, Thane, and Maharashtra.
+              </p>
+
+              {/* CTA Actions */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <Link
+                  to="/services"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#0F2D4A] hover:bg-[#163E64] rounded-xl shadow-md shadow-[#0F2D4A]/15 transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#B8862D] group"
+                >
+                  <span>Explore Our Services</span>
+                  <ArrowRight className="w-4 h-4 text-[#E4C578] group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#0F2D4A] bg-white hover:bg-[#F3F1EB] border border-slate-300 rounded-xl shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8862D]"
+                >
+                  <span>Request Consultation</span>
+                </Link>
               </div>
-            </div>
+
+              {/* Trust & Location Info Strip */}
+              <div className="mt-8 pt-6 border-t border-slate-200/90 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs text-[#475569]">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-[#F8F0DC] flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-4 h-4 text-[#9A6E20]" />
+                  </div>
+                  <div>
+                    <span className="block font-semibold text-[#0F2D4A]">RoC Mumbai Registered</span>
+                    <span className="text-[11px] text-[#526071]">Incorporated under Companies Act</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-[#E8EFF6] flex items-center justify-center shrink-0">
+                    <MapPin className="w-4 h-4 text-[#0F2D4A]" />
+                  </div>
+                  <div>
+                    <span className="block font-semibold text-[#0F2D4A]">Vasai, Thane – 401208</span>
+                    <span className="text-[11px] text-[#526071]">Maharashtra, India</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right Visual Showcase (6 cols) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6 relative"
+            >
+              {/* Subtle 3D Offset Architectural Brass Frame */}
+              <div className="hidden sm:block absolute -inset-3 translate-x-3 translate-y-3 rounded-2xl border-2 border-[#B8862D]/30 bg-gradient-to-br from-[#F8F0DC]/40 to-transparent pointer-events-none" />
+
+              {/* Main Hero Image Frame */}
+              <div className="relative rounded-2xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(15,45,74,0.22)] border border-white bg-white aspect-[16/11] sm:aspect-[16/10]">
+                <SafeImage
+                  src="/assets/images/hero_architecture.jpg"
+                  alt="Modern Mumbai coastal urban skyline with residential and commercial high-rise towers"
+                  className="w-full h-full object-cover object-center"
+                  fallbackTitle="Mumbai Urban Construction & Infrastructure"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2D4A]/55 via-transparent to-transparent pointer-events-none" />
+
+                {/* Floating Frosted Glass Architectural Highlights Bar */}
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 p-3.5 sm:p-4 rounded-xl bg-white/92 backdrop-blur-md border border-white/80 shadow-lg">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-lg bg-[#0F2D4A] text-[#E4C578] flex items-center justify-center shrink-0">
+                        <Building2 className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#9A6E20]">
+                          Core Focus Areas
+                        </p>
+                        <p className="text-xs sm:text-sm font-heading font-bold text-[#0F2D4A]">
+                          Residential · Commercial · Civil &amp; Infra
+                        </p>
+                      </div>
+                    </div>
+
+                    <a
+                      href={`tel:${companyConfig.primaryPhone}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F3F1EB] hover:bg-[#E8E4DA] text-xs font-semibold text-[#0F2D4A] transition-colors"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-[#9A6E20]" />
+                      <span>{companyConfig.primaryPhoneDisplay}</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 2: COMPANY INTRODUCTION */}
+      {/* SECTION 2: COMPANY INTRODUCTION (WHO WE ARE) */}
       <section className="py-16 sm:py-24 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            
-            {/* Left: Introduction Copy */}
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#BD9141] mb-2.5">
-                <span className="w-4 h-[1.5px] bg-[#BD9141]" />
+            {/* Left: Editorial Copy */}
+            <Reveal>
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#9A6E20] mb-3">
+                <span className="w-5 h-[1.5px] bg-[#B8862D]" />
                 <span>WHO WE ARE</span>
               </div>
 
-              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0A1C2E] leading-tight mb-5">
-                Committed to Building with Purpose
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2D4A] leading-tight mb-5">
+                Committed to Building with Purpose &amp; Engineering Discipline
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-[#596675] leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#526071] leading-relaxed">
                 <p>
-                  RSPM Infrastructure Private Limited is a Maharashtra-based corporate enterprise operating in the construction, civil works, and infrastructure development sector. Headquartered in Vasai, Thane, the company was established with an unwavering commitment to responsible planning, engineering discipline, and structural excellence.
+                  <strong className="text-[#0F2D4A]">RSPM Infrastructure Private Limited</strong> is a Maharashtra-based corporate enterprise operating across construction, civil contracting, and urban infrastructure development. Headquartered in Vasai, Thane, we bring structured project governance to modern residential, commercial, and civic spaces.
                 </p>
                 <p>
-                  Whether approaching residential developments, commercial workspaces, or fundamental civil works, we emphasize disciplined technical coordination, industry-standard construction practices, and transparent client communication.
+                  Whether executing multi-storey housing developments, business spaces, redevelopment upgrades, or foundational civil works, our focus remains grounded in reliable structural standards, safety compliance, and clear communication with clients and consultants.
                 </p>
               </div>
 
               {/* Key Pillars */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">
-                <div className="p-4 rounded-lg bg-[#F8F7F4] border border-slate-200/70">
-                  <h4 className="font-heading font-semibold text-sm text-[#0A1C2E] mb-1">
-                    Quality-Conscious
-                  </h4>
-                  <p className="text-xs text-[#596675]">
-                    Adhering strictly to construction specifications and material durability benchmarks.
+                <div className="p-4 sm:p-5 rounded-xl bg-[#FAF9F6] border border-slate-200/80 hover:border-[#B8862D]/40 transition-colors">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#B8862D] shrink-0" />
+                    <h3 className="font-heading font-bold text-sm text-[#0F2D4A]">
+                      Quality-Conscious Execution
+                    </h3>
+                  </div>
+                  <p className="text-xs text-[#526071] leading-relaxed">
+                    Adhering strictly to technical drawings, structural norms, and durable material benchmarks.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-lg bg-[#F8F7F4] border border-slate-200/70">
-                  <h4 className="font-heading font-semibold text-sm text-[#0A1C2E] mb-1">
-                    Responsible Planning
-                  </h4>
-                  <p className="text-xs text-[#596675]">
-                    Structured milestones, safety-first job sites, and predictable project coordination.
+                <div className="p-4 sm:p-5 rounded-xl bg-[#FAF9F6] border border-slate-200/80 hover:border-[#B8862D]/40 transition-colors">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#B8862D] shrink-0" />
+                    <h3 className="font-heading font-bold text-sm text-[#0F2D4A]">
+                      Responsible Planning
+                    </h3>
+                  </div>
+                  <p className="text-xs text-[#526071] leading-relaxed">
+                    Milestone-driven schedules, safe work sites, and transparent stakeholder coordination.
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-1">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#BD9141] hover:text-[#9c732c] group"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#9A6E20] hover:text-[#0F2D4A] group transition-colors"
                 >
-                  <span>Learn More About RSPM Infrastructure</span>
+                  <span>Discover Our Corporate Profile</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
-            </div>
+            </Reveal>
 
-            {/* Right: Architectural Illustrative Visual */}
-            <div className="relative">
-              <div className="relative rounded-xl overflow-hidden shadow-xl aspect-[4/3] sm:aspect-[16/11] bg-slate-100 border border-slate-200">
+            {/* Right: Architectural Visual with Light Glass Card */}
+            <Reveal delay={0.12} className="relative">
+              <div className="hidden sm:block absolute -bottom-3 -right-3 w-44 h-44 border-2 border-[#B8862D]/30 rounded-2xl pointer-events-none" />
+
+              <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/3] sm:aspect-[16/11] bg-slate-100 border border-slate-200">
                 <SafeImage
-                  src="/assets/images/who_we_are_civil.jpg"
-                  alt="Construction engineering and structural works"
+                  src="/assets/images/coordination.jpg"
+                  alt="Indian structural engineers reviewing construction blueprints at a sunlit urban building site"
                   className="w-full h-full object-cover"
-                  fallbackTitle="Construction Engineering & Structural Works"
+                  fallbackTitle="Engineering & Project Oversight"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C2E]/60 via-transparent to-transparent pointer-events-none" />
-                
-                {/* Overlay Badge */}
-                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-lg bg-[#0A1C2E]/90 text-white backdrop-blur-sm border border-white/10">
-                  <div className="flex items-center justify-between">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2D4A]/45 via-transparent to-transparent pointer-events-none" />
+
+                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/95 backdrop-blur-md border border-white/80 shadow-md">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="text-xs font-semibold text-[#BD9141] uppercase tracking-wider">Corporate Identity</p>
-                      <p className="font-heading font-bold text-sm text-white">{companyConfig.legalName}</p>
+                      <p className="text-[10px] font-semibold text-[#9A6E20] uppercase tracking-wider">
+                        Corporate Identity
+                      </p>
+                      <p className="font-heading font-bold text-xs sm:text-sm text-[#0F2D4A]">
+                        {companyConfig.legalName}
+                      </p>
                     </div>
-                    <span className="text-[11px] font-mono text-slate-300">RoC Mumbai</span>
+                    <span className="px-2.5 py-1 rounded-md bg-[#F3F1EB] text-[11px] font-mono font-medium text-[#0F2D4A]">
+                      {companyConfig.roc}
+                    </span>
                   </div>
                 </div>
               </div>
-
-              {/* Subtle gold accent frame */}
-              <div className="hidden sm:block absolute -bottom-3 -right-3 w-40 h-40 border-2 border-[#BD9141]/30 rounded-xl -z-10" />
-            </div>
-
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: CORE SERVICES */}
-      <section className="py-16 sm:py-24 bg-[#F8F7F4]">
+      {/* SECTION 3: CORE SERVICES (HIGHLIGHTED VISUAL + CONTENT CARDS) */}
+      <section className="py-16 sm:py-24 bg-[#FAF9F6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="WHAT WE DO"
-            title="Construction & Infrastructure Solutions"
-            subtitle="Providing comprehensive residential, commercial, civil, and development services built upon precision engineering and thorough project coordination."
-            align="center"
-          />
+          <Reveal>
+            <SectionHeading
+              label="WHAT WE DO"
+              title="Construction & Infrastructure Solutions"
+              subtitle="Comprehensive residential, commercial, civil contracting, redevelopment, and coordination services engineered for Maharashtra's urban environment."
+              align="center"
+            />
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {servicesData.map((service) => (
-              <ServiceCard key={service.id} service={service} />
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {servicesData.map((service, idx) => (
+              <StaggerItem key={service.id} className="h-full">
+                <ServiceCard service={service} index={idx} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
-          <div className="mt-12 text-center">
+          <Reveal delay={0.1} className="mt-12 text-center">
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#0A1C2E] hover:bg-[#102C46] rounded-md transition-colors"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#0F2D4A] hover:bg-[#163E64] rounded-xl shadow-sm hover:shadow-md transition-all group"
             >
-              <span>View All Detailed Services</span>
-              <ArrowRight className="w-4 h-4 text-[#BD9141]" />
+              <span>Explore Detailed Service Specifications</span>
+              <ArrowRight className="w-4 h-4 text-[#E4C578] group-hover:translate-x-0.5 transition-transform" />
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* SECTION 4: OUR APPROACH */}
       <section className="py-16 sm:py-24 bg-white border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="OUR VALUES & PHILOSOPHY"
-            title="Built on Trust. Driven by Quality."
-            subtitle="Our working methodology is founded on sound engineering practices, safety-first protocols, and transparent accountability."
-            align="center"
-          />
+          <Reveal>
+            <SectionHeading
+              label="OUR VALUES & PHILOSOPHY"
+              title="Built on Trust. Driven by Quality."
+              subtitle="Our operational methodology combines sound engineering practices, site safety discipline, and clear client accountability."
+              align="center"
+            />
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             {approachFeatures.map((feat, idx) => {
               const IconComp = feat.icon;
               return (
-                <div
-                  key={idx}
-                  className="p-6 rounded-lg bg-[#F8F7F4] border border-slate-200/70 hover:border-[#BD9141]/40 transition-colors flex flex-col"
-                >
-                  <div className="w-10 h-10 rounded-md bg-[#0A1C2E] text-[#BD9141] flex items-center justify-center mb-4">
-                    <IconComp className="w-5 h-5" />
+                <StaggerItem key={idx} className="h-full">
+                  <div className="card-elevated h-full p-6 sm:p-7 rounded-2xl bg-[#FAF9F6] border border-slate-200/80 hover:border-[#B8862D]/50 flex flex-col">
+                    <div className="w-11 h-11 rounded-xl bg-white border border-[#B8862D]/30 text-[#B8862D] shadow-xs flex items-center justify-center mb-5">
+                      <IconComp className="w-5 h-5" />
+                    </div>
+                    <h3 className="font-heading font-bold text-base sm:text-lg text-[#0F2D4A] mb-2">
+                      {feat.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#526071] leading-relaxed flex-1">
+                      {feat.desc}
+                    </p>
                   </div>
-                  <h3 className="font-heading font-bold text-base text-[#0A1C2E] mb-2">
-                    {feat.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#596675] leading-relaxed flex-1">
-                    {feat.desc}
-                  </p>
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
-      {/* SECTION 5: CONSTRUCTION SECTORS */}
-      <section className="py-16 sm:py-24 bg-[#0A1C2E] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="DIVERSE EXPERTISE"
-            title="Building Across Multiple Sectors"
-            subtitle="From vibrant housing complexes to fundamental infrastructure works, we apply disciplined project coordination across key sectors."
-            align="center"
-            theme="dark"
-          />
+      {/* SECTION 5: CONSTRUCTION SECTORS (AIRY SLATE-IVORY SHOWCASE) */}
+      <section className="py-16 sm:py-24 bg-[#EEF2F6] border-b border-slate-200/80 relative overflow-hidden">
+        <div className="absolute inset-0 bg-architectural-grid opacity-55 pointer-events-none" />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              label="DIVERSE EXPERTISE"
+              title="Building Across Multiple Sectors"
+              subtitle="From urban residential developments to commercial workspaces and civil infrastructure, we bring structured coordination across every discipline."
+              align="center"
+            />
+          </Reveal>
+
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {sectors.map((sec, idx) => (
-              <div
-                key={idx}
-                className="group relative rounded-xl overflow-hidden border border-white/10 bg-[#06121E] flex flex-col h-full hover:border-[#BD9141]/50 transition-all duration-300"
-              >
-                {/* Sector Image */}
-                <div className="relative aspect-[4/3] overflow-hidden bg-black/40">
-                  <SafeImage
-                    src={sec.image}
-                    alt={sec.title}
-                    fallbackTitle={sec.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06121E] via-[#06121E]/30 to-transparent" />
-                </div>
+              <StaggerItem key={idx} className="h-full">
+                <div className="card-elevated group rounded-2xl overflow-hidden border border-slate-200/90 bg-white flex flex-col h-full hover:border-[#B8862D]/50 shadow-sm">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+                    <SafeImage
+                      src={sec.image}
+                      alt={sec.title}
+                      fallbackTitle={sec.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F2D4A]/45 via-transparent to-transparent" />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-sm text-[10px] font-semibold uppercase tracking-wider text-[#0F2D4A] shadow-xs">
+                      {sec.tag}
+                    </span>
+                  </div>
 
-                {/* Content */}
-                <div className="p-5 flex flex-col flex-1">
-                  <h3 className="font-heading font-bold text-base text-white group-hover:text-[#BD9141] transition-colors mb-2">
-                    {sec.title}
-                  </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed flex-1 mb-4">
-                    {sec.desc}
-                  </p>
-                  <Link
-                    to={sec.link}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#BD9141] hover:text-white transition-colors"
-                  >
-                    <span>Learn More</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  <div className="p-5 sm:p-6 flex flex-col flex-1">
+                    <h3 className="font-heading font-bold text-base sm:text-lg text-[#0F2D4A] group-hover:text-[#1F5282] transition-colors mb-2">
+                      {sec.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#526071] leading-relaxed flex-1 mb-4">
+                      {sec.desc}
+                    </p>
+                    <Link
+                      to={sec.link}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#9A6E20] hover:text-[#0F2D4A] transition-colors group/link"
+                    >
+                      <span>View Capabilities</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
-      {/* SECTION 6: FEATURED PROJECTS */}
+      {/* SECTION 6: PROJECTS PORTFOLIO */}
       <section className="py-16 sm:py-24 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="PORTFOLIO"
-            title="Our Projects"
-            subtitle="Showcasing our development approach and execution capabilities across residential, commercial, and civil disciplines."
-            align="center"
-          />
+          <Reveal>
+            <SectionHeading
+              label="PORTFOLIO"
+              title="Our Projects"
+              subtitle="Presenting our structured development approach across residential, commercial, and civil infrastructure categories."
+              align="center"
+            />
+          </Reveal>
 
-          {projectsData.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {projectsData.slice(0, 3).map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </div>
-          ) : (
-            /* Master prompt required branded state when project data is awaiting client verification */
-            <ProjectsEmptyState />
-          )}
+          <Reveal delay={0.08}>
+            {projectsData.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                {projectsData.slice(0, 3).map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </div>
+            ) : (
+              <ProjectsEmptyState />
+            )}
+          </Reveal>
         </div>
       </section>
 
       {/* SECTION 7: WORK PROCESS */}
-      <section className="py-16 sm:py-24 bg-[#F8F7F4]">
+      <section className="py-16 sm:py-24 bg-[#FAF9F6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            label="METHODOLOGY"
-            title="From Vision to Execution"
-            subtitle="An illustrative overview of how we guide construction and civil infrastructure requirements from initial assessment to milestone delivery."
-            align="center"
-          />
+          <Reveal>
+            <SectionHeading
+              label="METHODOLOGY"
+              title="From Vision to Execution"
+              subtitle="A clear, milestone-based construction workflow guiding projects from feasibility assessment to handover."
+              align="center"
+            />
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             {processSteps.map((step) => (
-              <div
-                key={step.step}
-                className="bg-white p-6 sm:p-7 rounded-lg border border-slate-200/80 shadow-sm relative flex flex-col"
-              >
-                {/* Step Number in Gold */}
-                <div className="font-heading text-2xl font-extrabold text-[#BD9141] mb-3">
-                  {step.step}
+              <StaggerItem key={step.step} className="h-full">
+                <div className="card-elevated h-full bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm relative flex flex-col">
+                  <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#F8F0DC] text-[#9A6E20] font-heading text-base font-extrabold mb-4">
+                    {step.step}
+                  </div>
+                  <h3 className="font-heading font-bold text-base sm:text-lg text-[#0F2D4A] mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#526071] leading-relaxed">
+                    {step.desc}
+                  </p>
                 </div>
-                <h3 className="font-heading font-bold text-base text-[#0A1C2E] mb-2">
-                  {step.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#596675] leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
-      {/* SECTION 8: ENQUIRY CALL-TO-ACTION */}
-      <section className="py-16 sm:py-20 bg-[#0A1C2E] text-white relative overflow-hidden">
-        {/* Subtle decorative glow */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#BD9141]/15 rounded-full blur-3xl pointer-events-none" />
+      {/* SECTION 8: EXECUTIVE ENQUIRY CTA */}
+      <section className="py-16 sm:py-20 bg-gradient-to-br from-[#0F2D4A] via-[#153B5E] to-[#1B4974] text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-architectural-dots opacity-35 pointer-events-none" />
+        <div className="absolute -top-20 right-1/4 w-96 h-96 bg-[#E4C578]/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#BD9141] mb-3">
-            <span className="w-4 h-[1.5px] bg-[#BD9141]" />
+        <Reveal className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#E4C578] mb-3">
+            <span className="w-5 h-[1.5px] bg-[#E4C578]" />
             <span>START A CONVERSATION</span>
-            <span className="w-4 h-[1.5px] bg-[#BD9141]" />
+            <span className="w-5 h-[1.5px] bg-[#E4C578]" />
           </div>
 
           <h2
             className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4"
             style={{ textWrap: "balance" }}
           >
-            Have a Construction Project in Mind?
+            Planning a Construction or Infrastructure Project?
           </h2>
 
-          <p className="text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
-            Let's discuss your residential, commercial or infrastructure requirements. Our engineering and project coordination team is ready to evaluate your plans.
+          <p className="text-sm sm:text-base lg:text-lg text-slate-200 max-w-2xl mx-auto mb-8 leading-relaxed">
+            Discuss your residential, commercial, civil contracting, or redevelopment requirements directly with our team in Mumbai &amp; Thane.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#0A1C2E] bg-[#BD9141] hover:bg-[#D8B66A] rounded-md shadow-md transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#0F2D4A] bg-[#E4C578] hover:bg-[#F1DFA9] rounded-xl shadow-md transition-all hover:-translate-y-0.5"
             >
               <span>Request a Consultation</span>
               <ArrowRight className="w-4 h-4" />
@@ -470,87 +552,88 @@ export const HomePage: React.FC = () => {
               href={`${companyConfig.whatsappLink}?text=${encodeURIComponent(companyConfig.prefilledWhatsAppMessage)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-md transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-white/12 hover:bg-white/20 border border-white/25 rounded-xl backdrop-blur-sm transition-colors"
             >
-              <MessageSquare className="w-4 h-4 text-[#25D366]" />
+              <MessageSquare className="w-4 h-4 text-[#4ADE80]" />
               <span>WhatsApp Our Team</span>
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* SECTION 9: CONTACT PREVIEW */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#F8F7F4] rounded-2xl border border-slate-200 p-8 sm:p-12">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-              
-              {/* Address */}
-              <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-md bg-[#0A1C2E] text-[#BD9141] flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5" />
+          <Reveal>
+            <div className="bg-[#FAF9F6] rounded-2xl border border-slate-200/90 p-7 sm:p-11 shadow-sm">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                {/* Address */}
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-white border border-[#B8862D]/30 text-[#B8862D] flex items-center justify-center shrink-0 shadow-xs">
+                    <MapPin className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading font-bold text-sm text-[#0F2D4A] mb-1">
+                      Registered Office
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#526071] leading-relaxed">
+                      {companyConfig.registeredOffice.fullFormatted}
+                    </p>
+                    <a
+                      href={companyConfig.googleMapsQueryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs text-[#9A6E20] hover:underline mt-2 font-semibold"
+                    >
+                      <span>View on Google Maps</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-heading font-bold text-sm text-[#0A1C2E] mb-1">
-                    Registered Office
-                  </h4>
-                  <p className="text-xs sm:text-sm text-[#596675] leading-relaxed">
-                    {companyConfig.registeredOffice.fullFormatted}
-                  </p>
-                  <a
-                    href={companyConfig.googleMapsQueryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-[#BD9141] hover:underline mt-2 font-medium"
+
+                {/* Direct Phone */}
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-white border border-[#B8862D]/30 text-[#B8862D] flex items-center justify-center shrink-0 shadow-xs">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading font-bold text-sm text-[#0F2D4A] mb-1">
+                      Direct Phone Support
+                    </h3>
+                    <p className="text-xs text-[#526071] mb-1">
+                      Primary authorized business contact:
+                    </p>
+                    <a
+                      href={`tel:${companyConfig.primaryPhone}`}
+                      className="text-base sm:text-lg font-bold text-[#0F2D4A] hover:text-[#9A6E20] transition-colors"
+                    >
+                      {companyConfig.primaryPhoneDisplay}
+                    </a>
+                    <p className="text-[11px] text-[#526071] mt-1">
+                      Available Mon – Sat during standard working hours
+                    </p>
+                  </div>
+                </div>
+
+                {/* Action Button */}
+                <div className="flex flex-col gap-3 justify-center">
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#0F2D4A] hover:bg-[#163E64] rounded-xl shadow-sm transition-colors text-center"
                   >
-                    <span>View on Google Maps</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-              </div>
+                    <span>Submit an Enquiry</span>
+                    <ArrowRight className="w-4 h-4 text-[#E4C578]" />
+                  </Link>
 
-              {/* Direct Phone */}
-              <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-md bg-[#0A1C2E] text-[#BD9141] flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="font-heading font-bold text-sm text-[#0A1C2E] mb-1">
-                    Direct Phone Support
-                  </h4>
-                  <p className="text-xs text-[#596675] mb-1">
-                    Primary authorized business contact:
+                  <p className="text-center text-[11px] text-[#526071]">
+                    Prompt response from our project coordination desk.
                   </p>
-                  <a
-                    href={`tel:${companyConfig.primaryPhone}`}
-                    className="text-base font-bold text-[#0A1C2E] hover:text-[#BD9141] transition-colors"
-                  >
-                    {companyConfig.primaryPhoneDisplay}
-                  </a>
-                  <p className="text-[11px] text-slate-400 mt-1">Available Mon – Sat during standard working hours</p>
                 </div>
               </div>
-
-              {/* Action Button */}
-              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#0A1C2E] bg-[#BD9141] hover:bg-[#D8B66A] rounded-md shadow-sm transition-colors text-center"
-                >
-                  <span>Submit an Enquiry</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-
-                <p className="text-center text-[11px] text-slate-500">
-                  Quick response guaranteed from our civil & project coordination desk.
-                </p>
-              </div>
-
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
-
     </div>
   );
 };
