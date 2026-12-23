@@ -19,7 +19,7 @@ export const ContactPage: React.FC = () => {
     <div className="flex flex-col min-h-screen bg-[#FAF9F6]">
       <PageHero
         title="Contact Our Team"
-        subtitle="Connect with RSPM Infrastructure Private Limited for residential, commercial, civil contracting, redevelopment, and infrastructure enquiries across Mumbai & Maharashtra."
+        subtitle="Connect with RSPM Infrastructure Private Limited for construction projects, shuttering solutions, adjustable steel props, site equipment, building materials, and engineering support."
         badge="GET IN TOUCH"
         breadcrumbs={[{ name: "Contact Us" }]}
       />
@@ -40,14 +40,14 @@ export const ContactPage: React.FC = () => {
                 </h2>
 
                 <div className="space-y-6">
-                  {/* Phone */}
+                  {/* Calling Phone */}
                   <div className="flex items-start gap-3.5">
                     <div className="w-10 h-10 rounded-xl bg-[#F8F0DC] text-[#9A6E20] border border-[#B8862D]/25 flex items-center justify-center shrink-0">
                       <Phone className="w-5 h-5" />
                     </div>
                     <div>
                       <h3 className="font-heading font-semibold text-xs uppercase tracking-wider text-[#0F2D4A]">
-                        Primary Telephone Contact
+                        Calling Number
                       </h3>
                       <a
                         href={`tel:${companyConfig.primaryPhone}`}
@@ -56,7 +56,7 @@ export const ContactPage: React.FC = () => {
                         {companyConfig.primaryPhoneDisplay}
                       </a>
                       <p className="text-[11px] text-[#526071] mt-0.5">
-                        Direct click-to-call from mobile or VoIP
+                        Direct click-to-call voice support
                       </p>
                     </div>
                   </div>
@@ -68,7 +68,7 @@ export const ContactPage: React.FC = () => {
                     </div>
                     <div>
                       <h3 className="font-heading font-semibold text-xs uppercase tracking-wider text-[#0F2D4A]">
-                        Official WhatsApp Business Desk
+                        WhatsApp Business Desk
                       </h3>
                       <a
                         href={`${companyConfig.whatsappLink}?text=${encodeURIComponent(
@@ -78,11 +78,32 @@ export const ContactPage: React.FC = () => {
                         rel="noopener noreferrer"
                         className="text-base font-bold text-[#1B9C4C] hover:underline inline-flex items-center gap-1.5 mt-0.5"
                       >
-                        <span>{companyConfig.primaryPhoneDisplay}</span>
+                        <span>{companyConfig.whatsappDisplay}</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                       <p className="text-[11px] text-[#526071] mt-0.5">
-                        Instant messaging for project queries &amp; site plans
+                        Instant WhatsApp messaging for enquiries &amp; site plans
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Official Email */}
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#F8F0DC] text-[#9A6E20] border border-[#B8862D]/25 flex items-center justify-center shrink-0">
+                      <Mail className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-heading font-semibold text-xs uppercase tracking-wider text-[#0F2D4A]">
+                        Official Email
+                      </h3>
+                      <a
+                        href={`mailto:${companyConfig.officialEmail}`}
+                        className="text-sm sm:text-base font-bold text-[#0F2D4A] hover:text-[#9A6E20] transition-colors block mt-0.5 break-all"
+                      >
+                        {companyConfig.officialEmail}
+                      </a>
+                      <p className="text-[11px] text-[#526071] mt-0.5">
+                        For formal proposals, drawings &amp; corporate correspondence
                       </p>
                     </div>
                   </div>
@@ -110,28 +131,6 @@ export const ContactPage: React.FC = () => {
                       </a>
                     </div>
                   </div>
-
-                  {companyConfig.officialEmail && (
-                    <div className="flex items-start gap-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-[#F8F0DC] text-[#9A6E20] border border-[#B8862D]/25 flex items-center justify-center shrink-0">
-                        <Mail className="w-5 h-5" />
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="font-heading font-semibold text-xs uppercase tracking-wider text-[#0F2D4A]">
-                          Official Email
-                        </h3>
-                        <a
-                          href={`mailto:${companyConfig.officialEmail}`}
-                          className="text-sm sm:text-base font-bold text-[#0F2D4A] hover:text-[#9A6E20] transition-colors block mt-0.5 break-all"
-                        >
-                          {companyConfig.officialEmail}
-                        </a>
-                        <p className="text-[11px] text-[#526071] mt-0.5">
-                          For formal proposals, drawings &amp; corporate correspondence
-                        </p>
-                      </div>
-                    </div>
-                  )}
                 </div>
               </div>
 

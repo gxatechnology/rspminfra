@@ -3,16 +3,29 @@
  * Centralized Company Configuration & Single Source of Truth
  */
 
-export interface DirectorInfo {
+export interface LeadershipMember {
+  id: string;
   name: string;
   role: string;
   initials: string;
+  /**
+   * Optional path to an approved client photograph.
+   * Keep null unless a verified portrait is supplied.
+   */
+  photoPath: string | null;
+  /**
+   * Controls whether a portrait/media frame should render.
+   * For Managing Director (Mrs. Sita Raghunath Rai), keep false (text-only executive card).
+   */
+  showPhoto: boolean;
 }
 
 export interface CompanyConfig {
   legalName: string;
   shortName: string;
   tagline: string;
+  websiteUrl: string;
+  websiteDisplay: string;
   cin: string;
   registrationNumber: string;
   incorporationDate: string;
@@ -30,15 +43,19 @@ export interface CompanyConfig {
     country: string;
     fullFormatted: string;
   };
-  directors: DirectorInfo[];
+  directors: LeadershipMember[];
+  teamMembers: LeadershipMember[];
+  /** Primary voice calling number (+91 98237 92699) */
   primaryPhone: string;
   primaryPhoneDisplay: string;
+  /** Official WhatsApp desk number (+91 90966 71425) */
   whatsappNumber: string;
+  whatsappDisplay: string;
   whatsappLink: string;
   prefilledWhatsAppMessage: string;
-  officialEmail: string | null; // Configurable; pending client confirmation
+  officialEmail: string;
   logoPath: string;
-  headerLogoPath: string; // Tighter crop derivative for balanced compact header & mobile display
+  headerLogoPath: string;
   googleMapsQueryUrl: string;
   developerAttribution: {
     name: string;
@@ -50,6 +67,8 @@ export const companyConfig: CompanyConfig = {
   legalName: "RSPM INFRASTRUCTURE PRIVATE LIMITED",
   shortName: "RSPM Infrastructure",
   tagline: "BUILDING TOMORROW, TOGETHER",
+  websiteUrl: "https://rspminfra.com",
+  websiteDisplay: "rspminfra.com",
   cin: "U43299MR2026PTC475715",
   registrationNumber: "475715",
   incorporationDate: "17 April 2026",
@@ -69,26 +88,52 @@ export const companyConfig: CompanyConfig = {
   },
   directors: [
     {
-      name: "Mr. Raghunath Shivshankar Rai",
-      role: "Director",
-      initials: "RR"
-    },
-    {
+      id: "sita-raghunath-rai",
       name: "Mrs. Sita Raghunath Rai",
       role: "Managing Director",
-      initials: "SR"
+      initials: "SR",
+      photoPath: null,
+      showPhoto: false
+    },
+    {
+      id: "raghunath-shivshankar-rai",
+      name: "Mr. Raghunath Shivshankar Rai",
+      role: "Director",
+      initials: "RR",
+      photoPath: "/assets/images/leadership/raghunath-shivshankar-rai.jpg",
+      showPhoto: true
     }
   ],
-  primaryPhone: "+919096671425",
-  primaryPhoneDisplay: "+91 90966 71425",
+  teamMembers: [
+    {
+      id: "sujeet-kumar",
+      name: "Mr. Sujeet Kumar",
+      role: "Project Manager",
+      initials: "SK",
+      photoPath: null,
+      showPhoto: false
+    },
+    {
+      id: "manav-kumar-rai",
+      name: "Mr. Manav Kumar Rai",
+      role: "Site Engineer",
+      initials: "MR",
+      photoPath: null,
+      showPhoto: false
+    }
+  ],
+  primaryPhone: "+919823792699",
+  primaryPhoneDisplay: "+91 98237 92699",
   whatsappNumber: "919096671425",
+  whatsappDisplay: "+91 90966 71425",
   whatsappLink: "https://wa.me/919096671425",
-  prefilledWhatsAppMessage: "Hello RSPM Infrastructure, I would like to enquire about your construction and infrastructure services. Please share more details.",
+  prefilledWhatsAppMessage:
+    "Hello RSPM Infrastructure, I would like to enquire about your construction, shuttering, equipment, or material support services. Please share more details.",
   officialEmail: "rspminfrastructure2026@gmail.com",
   logoPath: "/assets/aistudio/Architectural_RSPM_Arch_Logo_99df05d8.png",
   headerLogoPath: "/assets/images/rspm_logo_crop.png",
-  // Google Maps search query using the exact registered corporate address
-  googleMapsQueryUrl: "https://www.google.com/maps/search/?api=1&query=Konark+Residency+Madhuban+Township+Vasai+Thane+Maharashtra+401208",
+  googleMapsQueryUrl:
+    "https://www.google.com/maps/search/?api=1&query=Konark+Residency+Madhuban+Township+Vasai+Thane+Maharashtra+401208",
   developerAttribution: {
     name: "GXA Technologies",
     url: "https://gxatechnology.com"

@@ -24,33 +24,56 @@ export const ContactForm: React.FC = () => {
   const [searchParams] = useSearchParams();
   const requestedServiceParam = searchParams.get("service");
 
+  const servicesOptions = [
+    "Residential Construction",
+    "Commercial Construction",
+    "Civil Construction",
+    "Shuttering Work",
+    "Shuttering Materials",
+    "Adjustable Steel Props",
+    "Welding Machine",
+    "Cutting Machine",
+    "JCB / Site Equipment",
+    "Gitti / Aggregate",
+    "Balu / Sand",
+    "Morrum / Murum",
+    "Shuttering Plywood",
+    "Engineering Support",
+    "General Enquiry"
+  ];
+
+  const resolveInitialService = (param: string | null) => {
+    if (!param) return "Residential Construction";
+    const exact = servicesOptions.find((opt) => opt.toLowerCase() === param.toLowerCase());
+    if (exact) return exact;
+    const partial = servicesOptions.find(
+      (opt) =>
+        param.toLowerCase().includes(opt.toLowerCase()) ||
+        opt.toLowerCase().includes(param.toLowerCase())
+    );
+    return partial || param;
+  };
+
   const [formData, setFormData] = useState<FormData>({
     fullName: "",
     phone: "",
     email: "",
-    service: requestedServiceParam || "Residential Construction",
+    service: resolveInitialService(requestedServiceParam),
     location: "",
     message: ""
   });
 
   useEffect(() => {
     if (requestedServiceParam) {
-      setFormData((prev) => ({ ...prev, service: requestedServiceParam }));
+      setFormData((prev) => ({
+        ...prev,
+        service: resolveInitialService(requestedServiceParam)
+      }));
     }
   }, [requestedServiceParam]);
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedWhatsApp, setSubmittedWhatsApp] = useState(false);
-
-  const servicesOptions = [
-    "Residential Construction",
-    "Commercial Construction",
-    "Infrastructure Development",
-    "Civil Construction & Contracting",
-    "Renovation & Redevelopment",
-    "Construction Project Coordination",
-    "Other Enquiry"
-  ];
 
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
@@ -66,7 +89,7 @@ export const ContactForm: React.FC = () => {
     if (!formData.phone.trim()) {
       newErrors.phone = "Please enter your phone number.";
     } else if (!indianPhoneRegex.test(cleanPhone)) {
-      newErrors.phone = "Please enter a valid 10-digit Indian mobile number (e.g., 9096671425).";
+      newErrors.phone = "Please enter a valid 10-digit Indian mobile number (e.g., 9823792699).";
     }
 
     if (formData.email.trim()) {
@@ -77,11 +100,11 @@ export const ContactForm: React.FC = () => {
     }
 
     if (!formData.service) {
-      newErrors.service = "Please select a service category.";
+      newErrors.service = "Please select an enquiry category.";
     }
 
     if (!formData.message.trim()) {
-      newErrors.message = "Please describe your project requirement or message.";
+      newErrors.message = "Please describe your project, equipment, or material requirement.";
     } else if (formData.message.trim().length < 10) {
       newErrors.message = "Please provide at least 10 characters detailing your requirement.";
     }
@@ -109,10 +132,10 @@ export const ContactForm: React.FC = () => {
       `*Client Name:* ${formData.fullName.trim()}\n` +
       `*Contact Phone:* ${formData.phone.trim()}\n` +
       (formData.email.trim() ? `*Email:* ${formData.email.trim()}\n` : "") +
-      `*Service Required:* ${formData.service}\n` +
-      (formData.location.trim() ? `*Project Location:* ${formData.location.trim()}\n` : "") +
-      `\n*Project Requirement / Message:*\n${formData.message.trim()}\n\n` +
-      `_Sent via official website enquiry desk._`;
+      `*Enquiry Category:* ${formData.service}\n` +
+      (formData.location.trim() ? `*Site / Project Location:* ${formData.location.trim()}\n` : "") +
+      `\n*Requirement / Message:*\n${formData.message.trim()}\n\n` +
+      `_Sent via official website enquiry desk (${companyConfig.websiteDisplay})._`;
 
     const encodedText = encodeURIComponent(formattedMessage);
     const whatsappUrl = `${companyConfig.whatsappLink}?text=${encodedText}`;
@@ -121,17 +144,21 @@ export const ContactForm: React.FC = () => {
     setSubmittedWhatsApp(true);
   };
 
+  const selectOptions = servicesOptions.includes(formData.service)
+    ? servicesOptions
+    : [formData.service, ...servicesOptions];
+
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-9">
       <div className="mb-6">
         <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-[#9A6E20] mb-1.5">
-          Direct Project Desk
+          Direct Enquiry Desk
         </span>
         <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#0F2D4A]">
-          Send a Project Enquiry
+          Send a Project, Shuttering or Material Enquiry
         </h3>
         <p className="text-xs sm:text-sm text-[#526071] mt-1.5">
-          Share your requirements below. Your enquiry will be formatted cleanly and sent directly to our official WhatsApp business desk.
+          Select your requirement category below. Your enquiry will be formatted cleanly and sent directly to our official WhatsApp desk ({companyConfig.whatsappDisplay}).
         </p>
       </div>
 
@@ -141,7 +168,7 @@ export const ContactForm: React.FC = () => {
           <div>
             <p className="font-semibold">WhatsApp Message Window Opened</p>
             <p className="text-emerald-800 mt-0.5 text-xs">
-              Your enquiry has been formatted and opened in WhatsApp. Please tap "Send" in WhatsApp to deliver your message to RSPM Infrastructure ({companyConfig.primaryPhoneDisplay}).
+              Your enquiry has been formatted and opened in WhatsApp. Please tap "Send" in WhatsApp to deliver your message to RSPM Infrastructure ({companyConfig.whatsappDisplay}).
             </p>
           </div>
         </div>
@@ -184,7 +211,7 @@ export const ContactForm: React.FC = () => {
               name="phone"
               value={formData.phone}
               onChange={handleChange}
-              placeholder="e.g. +91 90966 71425"
+              placeholder="e.g. +91 98237 92699"
               className={`w-full px-3.5 py-2.5 text-sm rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 ${
                 errors.phone
                   ? "border-rose-400 bg-rose-50/30 focus-visible:ring-rose-500"
@@ -228,7 +255,7 @@ export const ContactForm: React.FC = () => {
 
           <div>
             <label htmlFor="service" className="block text-xs font-semibold text-[#0F2D4A] uppercase tracking-wider mb-1.5">
-              Service Category <span className="text-rose-600">*</span>
+              Enquiry Category <span className="text-rose-600">*</span>
             </label>
             <select
               id="service"
@@ -237,7 +264,7 @@ export const ContactForm: React.FC = () => {
               onChange={handleChange}
               className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 focus-visible:outline-none focus-visible:border-[#B8862D] focus-visible:ring-2 focus-visible:ring-[#B8862D] bg-white text-[#0F2D4A]"
             >
-              {servicesOptions.map((opt) => (
+              {selectOptions.map((opt) => (
                 <option key={opt} value={opt}>
                   {opt}
                 </option>
@@ -248,7 +275,7 @@ export const ContactForm: React.FC = () => {
 
         <div>
           <label htmlFor="location" className="block text-xs font-semibold text-[#0F2D4A] uppercase tracking-wider mb-1.5">
-            Project Location / City <span className="text-slate-400 font-normal">(Optional)</span>
+            Site / Project Location <span className="text-slate-400 font-normal">(Optional)</span>
           </label>
           <input
             type="text"
@@ -263,7 +290,7 @@ export const ContactForm: React.FC = () => {
 
         <div>
           <label htmlFor="message" className="block text-xs font-semibold text-[#0F2D4A] uppercase tracking-wider mb-1.5">
-            Message / Project Requirement <span className="text-rose-600">*</span>
+            Requirement Details <span className="text-rose-600">*</span>
           </label>
           <textarea
             id="message"
@@ -271,7 +298,7 @@ export const ContactForm: React.FC = () => {
             rows={4}
             value={formData.message}
             onChange={handleChange}
-            placeholder="Share details such as project scope, plot size, approximate built-up area, proposed timeline, or specific requirements..."
+            placeholder="Share construction scope, shuttering or prop quantities, equipment enquiry details, material type (gitti, balu, morrum, plywood), or site location..."
             className={`w-full px-3.5 py-2.5 text-sm rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 resize-y ${
               errors.message
                 ? "border-rose-400 bg-rose-50/30 focus-visible:ring-rose-500"
@@ -289,7 +316,7 @@ export const ContactForm: React.FC = () => {
         <div className="p-3.5 bg-[#FAF9F6] border border-slate-200/80 rounded-xl text-[11px] text-[#526071] flex items-start gap-2.5 leading-relaxed">
           <Shield className="w-4 h-4 text-[#B8862D] shrink-0 mt-0.5" />
           <span>
-            <strong>Transparency Notice:</strong> Submitting this form compiles your details into a structured message directed to RSPM Infrastructure's authorized WhatsApp business desk ({companyConfig.primaryPhoneDisplay}).
+            <strong>Transparency Notice:</strong> Submitting this form compiles your details into a structured message directed to RSPM Infrastructure's authorized WhatsApp business desk ({companyConfig.whatsappDisplay}). For voice calls, dial {companyConfig.primaryPhoneDisplay}.
           </span>
         </div>
 

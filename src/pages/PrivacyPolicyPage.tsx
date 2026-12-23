@@ -28,7 +28,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                 1. Overview &amp; Commitment to Transparency
               </h2>
               <p>
-                RSPM Infrastructure Private Limited ("RSPM", "we", "our", or "us") respects your privacy. This policy outlines how information submitted through our official website is handled. We believe in clear, unembellished disclosures without hidden tracking routines.
+                RSPM Infrastructure Private Limited ("RSPM", "we", "our", or "us") respects your privacy. This policy outlines how information submitted through our official website ({companyConfig.websiteDisplay}) is handled. We believe in clear, unembellished disclosures without hidden tracking routines.
               </p>
             </div>
 
@@ -41,10 +41,10 @@ export const PrivacyPolicyPage: React.FC = () => {
               </p>
               <ul className="list-disc pl-5 mt-2 space-y-1.5 text-sm">
                 <li><strong>Full Name:</strong> To identify who we are addressing in project correspondence.</li>
-                <li><strong>Phone Number:</strong> To contact you directly regarding your construction requirements or to reply on WhatsApp.</li>
+                <li><strong>Phone Number:</strong> To contact you directly regarding your construction, shuttering, equipment, or material requirements or to reply on WhatsApp.</li>
                 <li><strong>Email Address (Optional):</strong> If provided, to send formal estimates, technical drawings, or corporate communications.</li>
-                <li><strong>Project Location &amp; Service Required:</strong> To evaluate site feasibility, municipal jurisdictions, and architectural scope.</li>
-                <li><strong>Project Requirement Details:</strong> Specific messages, site dimensions, or scopes described by you.</li>
+                <li><strong>Project Location &amp; Enquiry Category:</strong> To evaluate site feasibility, municipal jurisdictions, and requirement scope.</li>
+                <li><strong>Requirement Details:</strong> Specific messages, site dimensions, or scopes described by you.</li>
               </ul>
             </div>
 
@@ -56,9 +56,9 @@ export const PrivacyPolicyPage: React.FC = () => {
                 Your details are utilized strictly for genuine business and operational purposes:
               </p>
               <ul className="list-disc pl-5 mt-2 space-y-1.5 text-sm">
-                <li>Evaluating prospective construction, infrastructure, or renovation projects.</li>
+                <li>Evaluating prospective construction, infrastructure, shuttering, material, or site equipment enquiries.</li>
                 <li>Scheduling preliminary telephone or in-person technical consultations.</li>
-                <li>Responding to inquiries submitted via WhatsApp or telephone calls.</li>
+                <li>Responding to inquiries submitted via WhatsApp, email, or telephone calls.</li>
                 <li>Maintaining standard business records of prospective commercial engagements.</li>
               </ul>
               <p className="mt-3 text-xs sm:text-sm text-slate-600 italic">
@@ -98,18 +98,17 @@ export const PrivacyPolicyPage: React.FC = () => {
                 <p><strong>{companyConfig.legalName}</strong></p>
                 <p>Attention: Corporate Inquiries Desk</p>
                 <p>{companyConfig.registeredOffice.fullFormatted}</p>
-                <p>Phone: {companyConfig.primaryPhoneDisplay}</p>
-                {companyConfig.officialEmail && (
-                  <p>
-                    Email:{" "}
-                    <a
-                      href={`mailto:${companyConfig.officialEmail}`}
-                      className="font-semibold text-[#9A6E20] hover:underline break-all"
-                    >
-                      {companyConfig.officialEmail}
-                    </a>
-                  </p>
-                )}
+                <p>Calling Number: {companyConfig.primaryPhoneDisplay}</p>
+                <p>WhatsApp Desk: {companyConfig.whatsappDisplay}</p>
+                <p>
+                  Email:{" "}
+                  <a
+                    href={`mailto:${companyConfig.officialEmail}`}
+                    className="font-semibold text-[#9A6E20] hover:underline break-all"
+                  >
+                    {companyConfig.officialEmail}
+                  </a>
+                </p>
               </div>
             </div>
 

@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { Filter, Info, Eye, Image as ImageIcon, ArrowRight } from "lucide-react";
+import { Filter, Info, Eye, Image as ImageIcon, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { galleryImagesData, galleryCategories } from "../config/gallery";
 import { PageHero } from "../components/PageHero";
@@ -31,9 +31,9 @@ export const GalleryPage: React.FC = () => {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <PageHero
-        title="Visual Showcase & Gallery"
-        subtitle="Representative Indian architectural visuals, commercial spaces, civil infrastructure, and on-site engineering categories."
-        badge="PORTFOLIO GALLERY"
+        title="Visual Showcase & Equipment Gallery"
+        subtitle="Explore client-provided shuttering & prop visuals alongside representative construction, building material, and site engineering categories."
+        badge="EQUIPMENT & VISUAL GALLERY"
         breadcrumbs={[{ name: "Gallery" }]}
       />
 
@@ -43,8 +43,8 @@ export const GalleryPage: React.FC = () => {
           <div className="mb-6 p-4 rounded-xl bg-[#F8F0DC]/75 border border-[#B8862D]/30 text-[#0F2D4A] text-xs sm:text-sm flex items-start gap-2.5">
             <Info className="w-4 h-4 text-[#9A6E20] shrink-0 mt-0.5" />
             <div className="leading-relaxed text-[#475569]">
-              <span className="font-semibold text-[#0F2D4A]">Transparency Note:</span>{" "}
-              The visual assets below are representative architectural and construction illustrations demonstrating service categories across India. Verified photographs from RSPM project sites will be published as official site records are cleared.
+              <span className="font-semibold text-[#0F2D4A]">Gallery Transparency Note:</span>{" "}
+              Photos marked as <strong>Client Equipment</strong> show real shuttering props and support hardware provided by RSPM Infrastructure. Additional architectural, material, and site visuals are representative category illustrations until site-specific project records are published.
             </div>
           </div>
 
@@ -105,11 +105,19 @@ export const GalleryPage: React.FC = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0F2D4A]/40 via-transparent to-transparent opacity-70 group-hover:opacity-90 transition-opacity" />
 
-                  <span className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-semibold bg-white/95 text-[#0F2D4A] rounded-md backdrop-blur-sm shadow-xs">
-                    {image.categoryDisplay}
-                  </span>
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-1.5">
+                    <span className="px-2.5 py-1 text-[10px] font-semibold bg-white/95 text-[#0F2D4A] rounded-md backdrop-blur-sm shadow-xs">
+                      {image.categoryDisplay}
+                    </span>
+                    {image.isClientProvided && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold bg-emerald-600/95 text-white rounded-md shadow-xs">
+                        <CheckCircle2 className="w-3 h-3" />
+                        <span>Client Equipment</span>
+                      </span>
+                    )}
+                  </div>
 
-                  <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#0F2D4A] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                  <div className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#0F2D4A] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
                     <Eye className="w-4 h-4" />
                   </div>
                 </div>
@@ -135,7 +143,7 @@ export const GalleryPage: React.FC = () => {
                 onClick={() => setSelectedCategory("all")}
                 className="mt-3 text-xs font-semibold text-[#9A6E20] hover:underline"
               >
-                Reset to All Photographs
+                Reset to All Visuals
               </button>
             </div>
           )}
@@ -158,16 +166,16 @@ export const GalleryPage: React.FC = () => {
       <section className="py-14 bg-[#FAF9F6] border-t border-slate-200/80">
         <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#0F2D4A] mb-2">
-            Interested in Learning More About Our Execution Standards?
+            Enquiring About Shuttering Props, Equipment or Construction Services?
           </h3>
           <p className="text-xs sm:text-sm text-[#526071] mb-6 max-w-lg mx-auto">
-            Contact our engineering and project coordination team to discuss technical blueprints, material specifications, and site planning.
+            Connect with our team to discuss site requirements, formwork support items, building materials, or engineering coordination.
           </p>
           <Link
             to="/contact"
             className="inline-flex items-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#0F2D4A] hover:bg-[#163E64] rounded-xl shadow-xs transition-colors"
           >
-            <span>Contact Technical Team</span>
+            <span>Contact Technical &amp; Supply Desk</span>
             <ArrowRight className="w-4 h-4 text-[#E4C578]" />
           </Link>
         </Reveal>

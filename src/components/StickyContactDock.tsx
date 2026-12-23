@@ -32,10 +32,10 @@ export const StickyContactDock: React.FC = () => {
 
   return (
     <div
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 pointer-events-none"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-row items-center gap-2 pointer-events-none"
       aria-label="Quick Contact Actions"
     >
-      {/* Back to Top Button (appears cleanly above the contact dock on scroll) */}
+      {/* Back to Top Button (inline left of the contact dock so vertical height stays compact and clears footer text) */}
       {showBackToTop && (
         <button
           type="button"
@@ -64,7 +64,7 @@ export const StickyContactDock: React.FC = () => {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Chat with RSPM Infrastructure on WhatsApp (${companyConfig.primaryPhoneDisplay})`}
+          aria-label={`Chat with RSPM Infrastructure on WhatsApp (${companyConfig.whatsappDisplay})`}
           className="inline-flex items-center justify-center gap-2 h-11 px-3.5 sm:px-4 rounded-full bg-[#20B358] hover:bg-[#1B9C4C] text-white text-xs font-semibold tracking-wide shadow-sm transition-all duration-200 hover:shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#20B358]"
         >
           <svg

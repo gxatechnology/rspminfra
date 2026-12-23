@@ -1,4 +1,9 @@
-export type GalleryCategory = "all" | "residential" | "commercial" | "infrastructure" | "construction-sites";
+export type GalleryCategory =
+  | "all"
+  | "construction"
+  | "shuttering-equipment"
+  | "materials"
+  | "site-support";
 
 export interface GalleryImage {
   id: string;
@@ -8,109 +13,113 @@ export interface GalleryImage {
   imageUrl: string;
   caption: string;
   isIllustrative: boolean;
+  isClientProvided?: boolean;
 }
 
 export const galleryCategories = [
-  { id: "all", label: "All Photographs" },
-  { id: "residential", label: "Residential" },
-  { id: "commercial", label: "Commercial" },
-  { id: "infrastructure", label: "Infrastructure" },
-  { id: "construction-sites", label: "Construction Sites" }
+  { id: "all", label: "All Visuals" },
+  { id: "construction", label: "Construction" },
+  { id: "shuttering-equipment", label: "Shuttering & Equipment" },
+  { id: "materials", label: "Materials" },
+  { id: "site-support", label: "Site Support" }
 ] as const;
 
 /**
- * Representative Indian & Mumbai architectural and construction visuals.
- * Marked as illustrative until verified RSPM site photography is published.
+ * Gallery combining authentic client-provided shuttering/equipment photographs
+ * and representative Indian construction, materials, and engineering visuals.
  */
 export const galleryImagesData: GalleryImage[] = [
   {
-    id: "gal-1",
-    title: "Mumbai & Thane Urban Residential Complex",
-    category: "residential",
-    categoryDisplay: "Residential",
-    imageUrl: "/assets/images/residential.jpg",
-    caption: "Modern multi-storey residential apartment development with sandstone facade, glass balconies, and landscaped podium courtyard.",
-    isIllustrative: true
+    id: "gal-client-1",
+    title: "Adjustable Steel Shuttering Props (Stacked Yard)",
+    category: "shuttering-equipment",
+    categoryDisplay: "Shuttering & Equipment",
+    imageUrl: "/assets/images/client/shuttering-props-horizontal.jpg",
+    caption: "Adjustable telescopic steel shuttering props with threaded collars and base plates ready for formwork staging.",
+    isIllustrative: false,
+    isClientProvided: true
   },
   {
-    id: "gal-2",
-    title: "BKC Corporate Commercial Tower, Mumbai",
-    category: "commercial",
-    categoryDisplay: "Commercial",
-    imageUrl: "/assets/images/commercial.jpg",
-    caption: "Contemporary corporate office facade in Bandra-Kurla Complex combining granite masonry and structural glass glazing.",
-    isIllustrative: true
+    id: "gal-client-2",
+    title: "Telescopic Shuttering Props & Jack Assemblies",
+    category: "shuttering-equipment",
+    categoryDisplay: "Shuttering & Equipment",
+    imageUrl: "/assets/images/client/shuttering-props-vertical.jpg",
+    caption: "Heavy-duty steel shuttering props and vertical slab support jacks arranged for site deployment.",
+    isIllustrative: false,
+    isClientProvided: true
   },
   {
-    id: "gal-3",
-    title: "Elevated Urban Flyover & Road Infrastructure, Mumbai",
-    category: "infrastructure",
-    categoryDisplay: "Infrastructure",
-    imageUrl: "/assets/images/infrastructure.jpg",
-    caption: "Heavy civil engineering and elevated concrete carriageway servicing Mumbai's commercial district.",
-    isIllustrative: true
+    id: "gal-client-3",
+    title: "Formwork Support Pipes & Jack Munda Inventory",
+    category: "shuttering-equipment",
+    categoryDisplay: "Shuttering & Equipment",
+    imageUrl: "/assets/images/client/formwork-support-pipes.jpg",
+    caption: "Steel shuttering support pipes, Jack Munda assemblies, and formwork hardware stocked for project enquiries.",
+    isIllustrative: false,
+    isClientProvided: true
   },
   {
     id: "gal-4",
-    title: "Multi-Level RCC & Structural Steel Framework",
-    category: "construction-sites",
-    categoryDisplay: "Construction Sites",
-    imageUrl: "/assets/images/structural.jpg",
-    caption: "Post-tensioned concrete floor slabs and cellular structural steel framing during multi-storey execution.",
+    title: "Gitti / Crushed Stone Aggregate Material",
+    category: "materials",
+    categoryDisplay: "Materials",
+    imageUrl: "/assets/images/materials-aggregate.jpg",
+    caption: "Graded crushed stone aggregate (Gitti) used in RCC concrete mixes, road sub-bases, and structural foundations.",
     isIllustrative: true
   },
   {
     id: "gal-5",
-    title: "Mumbai High-Rise Residential Facade",
-    category: "residential",
-    categoryDisplay: "Residential",
-    imageUrl: "/assets/images/gallery_villa.jpg",
-    caption: "High-density urban residential tower design showcasing vertical ventilation shafts and balcony protection.",
+    title: "On-Site Engineering Supervision & Coordination",
+    category: "site-support",
+    categoryDisplay: "Site Support",
+    imageUrl: "/assets/images/coordination.jpg",
+    caption: "Site engineers and project management reviewing structural blueprints and progress on an active Indian RCC build.",
     isIllustrative: true
   },
   {
     id: "gal-6",
-    title: "Coastal Infrastructure & Urban Skyline, Mumbai",
-    category: "infrastructure",
-    categoryDisplay: "Infrastructure",
-    imageUrl: "/assets/images/who_we_are_civil.jpg",
-    caption: "Large-scale coastal transport infrastructure connecting Mumbai's western suburbs and commercial hubs.",
+    title: "Reinforced Concrete Rebar Lattice Assembly",
+    category: "site-support",
+    categoryDisplay: "Site Support",
+    imageUrl: "/assets/images/civil_construction.jpg",
+    caption: "Steel reinforcement tying and foundational slab preparation adhering to on-site safety protocols.",
     isIllustrative: true
   },
   {
     id: "gal-7",
-    title: "Commercial & Transit Plaza Interior Concourse",
-    category: "commercial",
-    categoryDisplay: "Commercial",
-    imageUrl: "/assets/images/gallery_retail.jpg",
-    caption: "High-traffic granite and stone interior concourse with stainless-steel balustrades and linear architectural lighting.",
+    title: "Mumbai & Thane Urban Residential Complex",
+    category: "construction",
+    categoryDisplay: "Construction",
+    imageUrl: "/assets/images/residential.jpg",
+    caption: "Representative multi-storey residential apartment development with contemporary facade and podium landscaping.",
     isIllustrative: true
   },
   {
     id: "gal-8",
-    title: "On-Site Project Engineering & Coordination",
-    category: "construction-sites",
-    categoryDisplay: "Construction Sites",
-    imageUrl: "/assets/images/coordination.jpg",
-    caption: "Civil engineers and project supervisors reviewing structural blueprints and site milestones on an active Indian RCC build.",
+    title: "BKC Corporate Commercial Tower, Mumbai",
+    category: "construction",
+    categoryDisplay: "Construction",
+    imageUrl: "/assets/images/commercial.jpg",
+    caption: "Representative corporate office complex combining masonry cladding and structural glass glazing.",
     isIllustrative: true
   },
   {
     id: "gal-9",
-    title: "Contemporary Facade Upgrade & Cladding",
-    category: "construction-sites",
-    categoryDisplay: "Construction Sites",
-    imageUrl: "/assets/images/renovation.jpg",
-    caption: "Precision stone cladding and architectural glass modernization during building redevelopment.",
+    title: "Multi-Level RCC & Structural Steel Framework",
+    category: "construction",
+    categoryDisplay: "Construction",
+    imageUrl: "/assets/images/structural.jpg",
+    caption: "Post-tensioned concrete floor slabs and structural steel framing during multi-storey civil execution.",
     isIllustrative: true
   },
   {
     id: "gal-10",
-    title: "Reinforced Concrete Rebar Lattice Assembly",
-    category: "construction-sites",
-    categoryDisplay: "Construction Sites",
-    imageUrl: "/assets/images/civil_construction.jpg",
-    caption: "Structural steel reinforcement tying and foundational slab preparation adhering to site safety gear standards.",
+    title: "Elevated Urban Flyover & Civil Infrastructure, Mumbai",
+    category: "construction",
+    categoryDisplay: "Construction",
+    imageUrl: "/assets/images/infrastructure.jpg",
+    caption: "Representative civil infrastructure and elevated carriageway servicing urban commercial corridors.",
     isIllustrative: true
   }
 ];

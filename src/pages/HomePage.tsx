@@ -14,7 +14,10 @@ import {
   Award,
   Building2,
   CheckCircle2,
-  Mail
+  Mail,
+  Wrench,
+  Package,
+  SlidersHorizontal
 } from "lucide-react";
 import { companyConfig } from "../config/company";
 import { servicesData } from "../config/services";
@@ -27,57 +30,68 @@ import { SafeImage } from "../components/SafeImage";
 import { Reveal, StaggerGrid, StaggerItem } from "../components/MotionPrimitives";
 
 export const HomePage: React.FC = () => {
+  // Select 6 representative cards across all 5 confirmed business pillars
+  const featuredServiceIds = [
+    "residential-construction",
+    "commercial-construction",
+    "civil-construction",
+    "shuttering-work-formwork",
+    "adjustable-steel-props-munda",
+    "building-construction-materials"
+  ];
+  const featuredServices = servicesData.filter((s) => featuredServiceIds.includes(s.id));
+
   const approachFeatures = [
     {
       title: "Thoughtful Planning",
-      desc: "Every development begins with detailed site assessment, engineering feasibility, and meticulous architectural alignment.",
+      desc: "Every development begins with detailed site assessment, structural clarity, and meticulous schedule alignment.",
       icon: Compass
     },
     {
       title: "Quality-Focused Execution",
-      desc: "Strict adherence to construction standards, verified building specifications, and diligent on-site supervision.",
+      desc: "Consistent adherence to construction standards, shuttering alignment, and diligent on-site supervision.",
       icon: Award
     },
     {
       title: "Clear Communication",
-      desc: "Transparent coordination between owners, consultants, contractors, and clients at every project milestone.",
+      desc: "Transparent coordination between owners, contractors, material suppliers, and site engineers at every stage.",
       icon: FileText
     },
     {
       title: "Long-Term Value",
-      desc: "Delivering resilient structures engineered for durability, functional efficiency, and lasting asset strength.",
+      desc: "Delivering resilient structures and dependable site support built for durability and functional strength.",
       icon: Clock
     }
   ];
 
   const sectors = [
     {
-      title: "Residential Development",
-      desc: "Modern multi-storey apartment complexes, residential buildings, and thoughtfully planned urban living spaces.",
+      title: "Residential & Commercial",
+      desc: "Multi-storey apartments, bungalows, corporate office buildings, and functional commercial spaces.",
       image: "/assets/images/residential.jpg",
       link: "/services#residential-construction",
-      tag: "Housing & Apartments"
+      tag: "Buildings"
     },
     {
-      title: "Commercial Workspaces",
-      desc: "Corporate office towers, retail plazas, business centers, and durable commercial infrastructure.",
-      image: "/assets/images/commercial.jpg",
-      link: "/services#commercial-construction",
-      tag: "Offices & Retail"
+      title: "Shuttering & Formwork",
+      desc: "Shuttering work, adjustable steel props, Jack Munda support hardware, and shuttering plywood.",
+      image: "/assets/images/client/shuttering-props-horizontal.jpg",
+      link: "/services#shuttering-work-formwork",
+      tag: "Formwork & Props"
     },
     {
-      title: "Civil Infrastructure",
-      desc: "Access roads, stormwater drainage, utility networks, earthworks, and regional site servicing.",
+      title: "Civil & Infrastructure",
+      desc: "RCC structural frameworks, site grading, internal access roads, drainage, and civil contracting.",
       image: "/assets/images/infrastructure.jpg",
-      link: "/services#infrastructure-development",
-      tag: "Roads & Utilities"
+      link: "/services#civil-construction",
+      tag: "Civil & Infra"
     },
     {
-      title: "Structural Engineering",
-      desc: "Reinforced cement concrete (RCC) framing, deep foundations, steel fabrication, and civil contracting.",
-      image: "/assets/images/structural.jpg",
-      link: "/services#civil-construction",
-      tag: "RCC & Contracting"
+      title: "Materials & Site Support",
+      desc: "Enquiry-based Gitti, Balu, Morrum, welding/cutting machines, JCB support, and site engineering.",
+      image: "/assets/images/materials-aggregate.jpg",
+      link: "/services#building-construction-materials",
+      tag: "Materials & Equipment"
     }
   ];
 
@@ -85,22 +99,22 @@ export const HomePage: React.FC = () => {
     {
       step: "01",
       title: "Initial Consultation",
-      desc: "Evaluating your project vision, site parameters, municipal guidelines, and structural requirements."
+      desc: "Reviewing your construction scope, shuttering needs, equipment enquiries, or site material requirements."
     },
     {
       step: "02",
-      title: "Project Planning",
-      desc: "Preparing technical execution schedules, material specifications, milestone plans, and coordination workflows."
+      title: "Technical Planning",
+      desc: "Aligning structural drawings, formwork staging plans, material estimates, and execution milestones."
     },
     {
       step: "03",
-      title: "Construction & Coordination",
-      desc: "Disciplined ground execution, quality inspections, contractor supervision, and safety-first site oversight."
+      title: "Site Execution & Support",
+      desc: "Disciplined civil construction, shuttering setup, equipment coordination, and safety-first supervision."
     },
     {
       step: "04",
-      title: "Review & Handover",
-      desc: "Thorough structural verification, finishing checks, punch-list closure, and structured project handover."
+      title: "Inspection & Handover",
+      desc: "Stage-wise quality verification, finishing checks, and structured handover led by our engineering team."
     }
   ];
 
@@ -108,9 +122,7 @@ export const HomePage: React.FC = () => {
     <div className="flex flex-col min-h-screen bg-[#FAF9F6]">
       {/* SECTION 1: SUNLIT ARCHITECTURAL HERO */}
       <section className="relative bg-gradient-to-br from-[#FAF9F6] via-white to-[#EEF3F8] overflow-hidden border-b border-slate-200/90">
-        {/* Subtle Architectural Blueprint Grid */}
         <div className="absolute inset-0 bg-architectural-grid opacity-80 pointer-events-none" />
-        {/* Warm Soft Sunlit Glow */}
         <div className="absolute -top-24 right-0 w-[34rem] h-[34rem] bg-[#B8862D]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 -left-24 w-[26rem] h-[26rem] bg-[#1F5282]/8 rounded-full blur-3xl pointer-events-none" />
 
@@ -123,17 +135,15 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6"
             >
-              {/* Brand Eyebrow Pill */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#B8862D]/30 shadow-xs text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#9A6E20] mb-5">
                 <span className="w-2 h-2 rounded-full bg-[#B8862D] shrink-0" />
-                <span>{companyConfig.tagline}</span>
+                <span>Construction, Shuttering, Materials &amp; Engineering Solutions</span>
               </div>
 
-              {/* Headline */}
               <h1
                 className="font-heading font-extrabold tracking-tight text-[#0F2D4A] leading-[1.12] mb-5"
                 style={{
-                  fontSize: "clamp(2rem, 4.2vw + 0.7rem, 3.35rem)",
+                  fontSize: "clamp(2rem, 4.2vw + 0.7rem, 3.25rem)",
                   textWrap: "balance"
                 }}
               >
@@ -143,12 +153,10 @@ export const HomePage: React.FC = () => {
                 </span>
               </h1>
 
-              {/* Supporting Copy */}
               <p className="text-sm sm:text-base lg:text-lg text-[#526071] leading-relaxed mb-7 max-w-xl">
-                <strong className="font-semibold text-[#0F2D4A]">RSPM Infrastructure Private Limited</strong> delivers disciplined residential, commercial, civil contracting, and urban infrastructure construction across Mumbai, Thane, and Maharashtra.
+                <strong className="font-semibold text-[#0F2D4A]">RSPM Infrastructure Private Limited</strong> delivers residential and commercial construction, civil contracting, shuttering &amp; adjustable prop solutions, site equipment support, building materials, and engineering coordination across Mumbai, Thane, and Maharashtra.
               </p>
 
-              {/* CTA Actions */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
                 <Link
                   to="/services"
@@ -162,7 +170,7 @@ export const HomePage: React.FC = () => {
                   to="/contact"
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#0F2D4A] bg-white hover:bg-[#F3F1EB] border border-slate-300 rounded-xl shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8862D]"
                 >
-                  <span>Request Consultation</span>
+                  <span>Enquire Now</span>
                 </Link>
               </div>
 
@@ -174,7 +182,7 @@ export const HomePage: React.FC = () => {
                   </div>
                   <div>
                     <span className="block font-semibold text-[#0F2D4A]">RoC Mumbai Registered</span>
-                    <span className="text-[11px] text-[#526071]">Incorporated under Companies Act</span>
+                    <span className="text-[11px] text-[#526071]">CIN: {companyConfig.cin}</span>
                   </div>
                 </div>
 
@@ -197,10 +205,8 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6 relative"
             >
-              {/* Subtle 3D Offset Architectural Brass Frame */}
               <div className="hidden sm:block absolute -inset-3 translate-x-3 translate-y-3 rounded-2xl border-2 border-[#B8862D]/30 bg-gradient-to-br from-[#F8F0DC]/40 to-transparent pointer-events-none" />
 
-              {/* Main Hero Image Frame */}
               <div className="relative rounded-2xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(15,45,74,0.22)] border border-white bg-white aspect-[16/11] sm:aspect-[16/10]">
                 <SafeImage
                   src="/assets/images/hero_architecture.jpg"
@@ -210,7 +216,6 @@ export const HomePage: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F2D4A]/55 via-transparent to-transparent pointer-events-none" />
 
-                {/* Floating Frosted Glass Architectural Highlights Bar */}
                 <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 p-3.5 sm:p-4 rounded-xl bg-white/92 backdrop-blur-md border border-white/80 shadow-lg">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
@@ -219,10 +224,10 @@ export const HomePage: React.FC = () => {
                       </div>
                       <div>
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-[#9A6E20]">
-                          Core Focus Areas
+                          {companyConfig.tagline}
                         </p>
                         <p className="text-xs sm:text-sm font-heading font-bold text-[#0F2D4A]">
-                          Residential · Commercial · Civil &amp; Infra
+                          Construction · Shuttering · Materials · Site Support
                         </p>
                       </div>
                     </div>
@@ -246,7 +251,6 @@ export const HomePage: React.FC = () => {
       <section className="py-16 sm:py-24 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left: Editorial Copy */}
             <Reveal>
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#9A6E20] mb-3">
                 <span className="w-5 h-[1.5px] bg-[#B8862D]" />
@@ -259,24 +263,23 @@ export const HomePage: React.FC = () => {
 
               <div className="space-y-4 text-sm sm:text-base text-[#526071] leading-relaxed">
                 <p>
-                  <strong className="text-[#0F2D4A]">RSPM Infrastructure Private Limited</strong> is a Maharashtra-based corporate enterprise operating across construction, civil contracting, and urban infrastructure development. Headquartered in Vasai, Thane, we bring structured project governance to modern residential, commercial, and civic spaces.
+                  <strong className="text-[#0F2D4A]">{companyConfig.legalName}</strong> is a Maharashtra-based corporate enterprise operating across residential and commercial construction, civil contracting, shuttering solutions, construction materials, and engineering coordination.
                 </p>
                 <p>
-                  Whether executing multi-storey housing developments, business spaces, redevelopment upgrades, or foundational civil works, our focus remains grounded in reliable structural standards, safety compliance, and clear communication with clients and consultants.
+                  From RCC frameworks and formwork staging with adjustable steel props and Jack Munda hardware to essential civil materials and on-site engineering supervision, our team maintains practical execution discipline and transparent client communication.
                 </p>
               </div>
 
-              {/* Key Pillars */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">
                 <div className="p-4 sm:p-5 rounded-xl bg-[#FAF9F6] border border-slate-200/80 hover:border-[#B8862D]/40 transition-colors">
                   <div className="flex items-center gap-2 mb-1.5">
                     <CheckCircle2 className="w-4 h-4 text-[#B8862D] shrink-0" />
                     <h3 className="font-heading font-bold text-sm text-[#0F2D4A]">
-                      Quality-Conscious Execution
+                      Execution &amp; Shuttering Support
                     </h3>
                   </div>
                   <p className="text-xs text-[#526071] leading-relaxed">
-                    Adhering strictly to technical drawings, structural norms, and durable material benchmarks.
+                    Integrated construction execution supported by shuttering systems, steel props, and material coordination.
                   </p>
                 </div>
 
@@ -284,11 +287,11 @@ export const HomePage: React.FC = () => {
                   <div className="flex items-center gap-2 mb-1.5">
                     <CheckCircle2 className="w-4 h-4 text-[#B8862D] shrink-0" />
                     <h3 className="font-heading font-bold text-sm text-[#0F2D4A]">
-                      Responsible Planning
+                      Site Engineering Discipline
                     </h3>
                   </div>
                   <p className="text-xs text-[#526071] leading-relaxed">
-                    Milestone-driven schedules, safe work sites, and transparent stakeholder coordination.
+                    Structured project management, drawing compliance, and safe site coordination across Maharashtra.
                   </p>
                 </div>
               </div>
@@ -298,13 +301,12 @@ export const HomePage: React.FC = () => {
                   to="/about"
                   className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#9A6E20] hover:text-[#0F2D4A] group transition-colors"
                 >
-                  <span>Discover Our Corporate Profile</span>
+                  <span>Meet Our Leadership &amp; Engineering Team</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </Reveal>
 
-            {/* Right: Architectural Visual with Light Glass Card */}
             <Reveal delay={0.12} className="relative">
               <div className="hidden sm:block absolute -bottom-3 -right-3 w-44 h-44 border-2 border-[#B8862D]/30 rounded-2xl pointer-events-none" />
 
@@ -338,20 +340,20 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 3: CORE SERVICES (HIGHLIGHTED VISUAL + CONTENT CARDS) */}
+      {/* SECTION 3: CORE SERVICES PREVIEW */}
       <section className="py-16 sm:py-24 bg-[#FAF9F6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
               label="WHAT WE DO"
-              title="Construction & Infrastructure Solutions"
-              subtitle="Comprehensive residential, commercial, civil contracting, redevelopment, and coordination services engineered for Maharashtra's urban environment."
+              title="Construction, Shuttering & Material Solutions"
+              subtitle="Comprehensive building construction, formwork & shuttering hardware, raw materials, site equipment enquiries, and engineering support."
               align="center"
             />
           </Reveal>
 
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {servicesData.map((service, idx) => (
+            {featuredServices.map((service, idx) => (
               <StaggerItem key={service.id} className="h-full">
                 <ServiceCard service={service} index={idx} />
               </StaggerItem>
@@ -363,49 +365,150 @@ export const HomePage: React.FC = () => {
               to="/services"
               className="inline-flex items-center gap-2.5 px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#0F2D4A] hover:bg-[#163E64] rounded-xl shadow-sm hover:shadow-md transition-all group"
             >
-              <span>Explore Detailed Service Specifications</span>
+              <span>View All 5 Service Categories &amp; Scopes</span>
               <ArrowRight className="w-4 h-4 text-[#E4C578] group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </Reveal>
         </div>
       </section>
 
-      {/* SECTION 4: OUR APPROACH */}
+      {/* SECTION 4: SHUTTERING, EQUIPMENT & MATERIALS SPOTLIGHT (WITH CLIENT IMAGES) */}
       <section className="py-16 sm:py-24 bg-white border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
-              label="OUR VALUES & PHILOSOPHY"
-              title="Built on Trust. Driven by Quality."
-              subtitle="Our operational methodology combines sound engineering practices, site safety discipline, and clear client accountability."
+              label="SHUTTERING, EQUIPMENT & MATERIALS"
+              title="Formwork Hardware, Site Equipment & Raw Materials"
+              subtitle="Supporting construction contractors and project sites across Maharashtra with shuttering systems, props, materials, and equipment enquiries."
               align="center"
             />
           </Reveal>
 
-          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
-            {approachFeatures.map((feat, idx) => {
-              const IconComp = feat.icon;
-              return (
-                <StaggerItem key={idx} className="h-full">
-                  <div className="card-elevated h-full p-6 sm:p-7 rounded-2xl bg-[#FAF9F6] border border-slate-200/80 hover:border-[#B8862D]/50 flex flex-col">
-                    <div className="w-11 h-11 rounded-xl bg-white border border-[#B8862D]/30 text-[#B8862D] shadow-xs flex items-center justify-center mb-5">
-                      <IconComp className="w-5 h-5" />
-                    </div>
-                    <h3 className="font-heading font-bold text-base sm:text-lg text-[#0F2D4A] mb-2">
-                      {feat.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#526071] leading-relaxed flex-1">
-                      {feat.desc}
-                    </p>
-                  </div>
-                </StaggerItem>
-              );
-            })}
+          {/* 3 Client-Provided Equipment Visual Cards */}
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <StaggerItem>
+              <div className="card-elevated bg-[#FAF9F6] rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm h-full flex flex-col">
+                <div className="aspect-[4/3] overflow-hidden bg-slate-100">
+                  <SafeImage
+                    src="/assets/images/client/shuttering-props-horizontal.jpg"
+                    alt="Adjustable steel shuttering props stacked for formwork support"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-5 flex-1 flex flex-col">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9A6E20] mb-1">
+                    Shuttering &amp; Formwork
+                  </span>
+                  <h3 className="font-heading font-bold text-base text-[#0F2D4A] mb-1.5">
+                    Adjustable Steel Props &amp; Shuttering
+                  </h3>
+                  <p className="text-xs text-[#526071] leading-relaxed">
+                    Telescopic steel shuttering props, shuttering work, and formwork staging materials available on project enquiry.
+                  </p>
+                </div>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem>
+              <div className="card-elevated bg-[#FAF9F6] rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm h-full flex flex-col">
+                <div className="aspect-[4/3] overflow-hidden bg-slate-100">
+                  <SafeImage
+                    src="/assets/images/client/shuttering-props-vertical.jpg"
+                    alt="Vertical steel shuttering props and slab support jacks"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-5 flex-1 flex flex-col">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9A6E20] mb-1">
+                    Support Hardware
+                  </span>
+                  <h3 className="font-heading font-bold text-base text-[#0F2D4A] mb-1.5">
+                    Jack Munda &amp; Support Systems
+                  </h3>
+                  <p className="text-xs text-[#526071] leading-relaxed">
+                    Munda / Jack Munda assemblies, shuttering materials, and shuttering plywood enquiries for RCC slab and beam casting.
+                  </p>
+                </div>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem>
+              <div className="card-elevated bg-[#FAF9F6] rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm h-full flex flex-col">
+                <div className="aspect-[4/3] overflow-hidden bg-slate-100">
+                  <SafeImage
+                    src="/assets/images/client/formwork-support-pipes.jpg"
+                    alt="Steel formwork support pipes and shuttering hardware"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-5 flex-1 flex flex-col">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9A6E20] mb-1">
+                    Site Support &amp; Hardware
+                  </span>
+                  <h3 className="font-heading font-bold text-base text-[#0F2D4A] mb-1.5">
+                    Formwork &amp; Equipment Coordination
+                  </h3>
+                  <p className="text-xs text-[#526071] leading-relaxed">
+                    Shuttering support items along with site equipment enquiries for welding machines, cutting machines, and JCB work.
+                  </p>
+                </div>
+              </div>
+            </StaggerItem>
           </StaggerGrid>
+
+          {/* Compact Highlights Row: Equipment Enquiries & Raw Materials */}
+          <Reveal delay={0.08}>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="p-5 rounded-2xl bg-[#FAF9F6] border border-slate-200/90 flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-white border border-[#B8862D]/30 text-[#B8862D] flex items-center justify-center shrink-0">
+                  <SlidersHorizontal className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-heading font-bold text-sm text-[#0F2D4A] mb-1">
+                    Shuttering &amp; Formwork Items
+                  </h4>
+                  <p className="text-xs text-[#526071] leading-relaxed">
+                    Shuttering work, adjustable steel props, Jack Munda, and shuttering plywood enquiries.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#FAF9F6] border border-slate-200/90 flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-white border border-[#B8862D]/30 text-[#B8862D] flex items-center justify-center shrink-0">
+                  <Wrench className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-heading font-bold text-sm text-[#0F2D4A] mb-1">
+                    Site Machinery Enquiries
+                  </h4>
+                  <p className="text-xs text-[#526071] leading-relaxed">
+                    Requirement-based enquiries for welding machines, cutting machines, and JCB site equipment.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#FAF9F6] border border-slate-200/90 flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-white border border-[#B8862D]/30 text-[#B8862D] flex items-center justify-center shrink-0">
+                  <Package className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-heading font-bold text-sm text-[#0F2D4A] mb-1">
+                    Construction Raw Materials
+                  </h4>
+                  <p className="text-xs text-[#526071] leading-relaxed">
+                    Gitti (crushed stone aggregate), Balu (construction sand), Morrum / Murum, and plywood.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* SECTION 5: CONSTRUCTION SECTORS (AIRY SLATE-IVORY SHOWCASE) */}
+      {/* SECTION 5: CONSTRUCTION SECTORS */}
       <section className="py-16 sm:py-24 bg-[#EEF2F6] border-b border-slate-200/80 relative overflow-hidden">
         <div className="absolute inset-0 bg-architectural-grid opacity-55 pointer-events-none" />
 
@@ -414,7 +517,7 @@ export const HomePage: React.FC = () => {
             <SectionHeading
               label="DIVERSE EXPERTISE"
               title="Building Across Multiple Sectors"
-              subtitle="From urban residential developments to commercial workspaces and civil infrastructure, we bring structured coordination across every discipline."
+              subtitle="From urban residential and commercial builds to shuttering hardware, raw materials, and civil engineering support."
               align="center"
             />
           </Reveal>
@@ -459,8 +562,43 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 6: PROJECTS PORTFOLIO */}
+      {/* SECTION 6: OUR APPROACH */}
       <section className="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              label="OUR VALUES & PHILOSOPHY"
+              title="Built on Trust. Driven by Quality."
+              subtitle="Our operational methodology combines sound engineering practices, site safety discipline, and clear client accountability."
+              align="center"
+            />
+          </Reveal>
+
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+            {approachFeatures.map((feat, idx) => {
+              const IconComp = feat.icon;
+              return (
+                <StaggerItem key={idx} className="h-full">
+                  <div className="card-elevated h-full p-6 sm:p-7 rounded-2xl bg-[#FAF9F6] border border-slate-200/80 hover:border-[#B8862D]/50 flex flex-col">
+                    <div className="w-11 h-11 rounded-xl bg-white border border-[#B8862D]/30 text-[#B8862D] shadow-xs flex items-center justify-center mb-5">
+                      <IconComp className="w-5 h-5" />
+                    </div>
+                    <h3 className="font-heading font-bold text-base sm:text-lg text-[#0F2D4A] mb-2">
+                      {feat.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#526071] leading-relaxed flex-1">
+                      {feat.desc}
+                    </p>
+                  </div>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGrid>
+        </div>
+      </section>
+
+      {/* SECTION 7: PROJECTS PORTFOLIO */}
+      <section className="py-16 sm:py-24 bg-[#FAF9F6] border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -485,8 +623,8 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 7: WORK PROCESS */}
-      <section className="py-16 sm:py-24 bg-[#FAF9F6]">
+      {/* SECTION 8: WORK PROCESS */}
+      <section className="py-16 sm:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -500,8 +638,8 @@ export const HomePage: React.FC = () => {
           <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             {processSteps.map((step) => (
               <StaggerItem key={step.step} className="h-full">
-                <div className="card-elevated h-full bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm relative flex flex-col">
-                  <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#F8F0DC] text-[#9A6E20] font-heading text-base font-extrabold mb-4">
+                <div className="card-elevated h-full bg-[#FAF9F6] p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm relative flex flex-col">
+                  <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white border border-[#B8862D]/30 text-[#9A6E20] font-heading text-base font-extrabold mb-4 shadow-xs">
                     {step.step}
                   </div>
                   <h3 className="font-heading font-bold text-base sm:text-lg text-[#0F2D4A] mb-2">
@@ -517,7 +655,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 8: EXECUTIVE ENQUIRY CTA */}
+      {/* SECTION 9: EXECUTIVE ENQUIRY CTA */}
       <section className="py-16 sm:py-20 bg-gradient-to-br from-[#0F2D4A] via-[#153B5E] to-[#1B4974] text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-architectural-dots opacity-35 pointer-events-none" />
         <div className="absolute -top-20 right-1/4 w-96 h-96 bg-[#E4C578]/15 rounded-full blur-3xl pointer-events-none" />
@@ -533,11 +671,11 @@ export const HomePage: React.FC = () => {
             className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4"
             style={{ textWrap: "balance" }}
           >
-            Planning a Construction or Infrastructure Project?
+            Planning Construction, Shuttering or Material Support?
           </h2>
 
           <p className="text-sm sm:text-base lg:text-lg text-slate-200 max-w-2xl mx-auto mb-8 leading-relaxed">
-            Discuss your residential, commercial, civil contracting, or redevelopment requirements directly with our team in Mumbai &amp; Thane.
+            Discuss your residential, commercial, civil contracting, shuttering props, site equipment, or building material enquiries directly with our team in Mumbai &amp; Thane.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -556,13 +694,13 @@ export const HomePage: React.FC = () => {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-white/12 hover:bg-white/20 border border-white/25 rounded-xl backdrop-blur-sm transition-colors"
             >
               <MessageSquare className="w-4 h-4 text-[#4ADE80]" />
-              <span>WhatsApp Our Team</span>
+              <span>WhatsApp ({companyConfig.whatsappDisplay})</span>
             </a>
           </div>
         </Reveal>
       </section>
 
-      {/* SECTION 9: CONTACT PREVIEW */}
+      {/* SECTION 10: CONTACT PREVIEW */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -592,36 +730,42 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Direct Phone */}
+                {/* Direct Call, WhatsApp & Email */}
                 <div className="flex items-start gap-4">
                   <div className="w-11 h-11 rounded-xl bg-white border border-[#B8862D]/30 text-[#B8862D] flex items-center justify-center shrink-0 shadow-xs">
                     <Phone className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-sm text-[#0F2D4A] mb-1">
-                      Direct Phone Support
+                  <div className="min-w-0 space-y-1.5">
+                    <h3 className="font-heading font-bold text-sm text-[#0F2D4A]">
+                      Direct Contact Channels
                     </h3>
-                    <p className="text-xs text-[#526071] mb-1">
-                      Primary authorized business contact:
-                    </p>
-                    <a
-                      href={`tel:${companyConfig.primaryPhone}`}
-                      className="text-base sm:text-lg font-bold text-[#0F2D4A] hover:text-[#9A6E20] transition-colors"
-                    >
-                      {companyConfig.primaryPhoneDisplay}
-                    </a>
-                    <p className="text-[11px] text-[#526071] mt-1">
-                      Available Mon – Sat during standard working hours
-                    </p>
-                    {companyConfig.officialEmail && (
+                    <div>
+                      <span className="text-[11px] text-[#526071] block">Calling Number:</span>
                       <a
-                        href={`mailto:${companyConfig.officialEmail}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9A6E20] hover:text-[#0F2D4A] transition-colors mt-2 break-all"
+                        href={`tel:${companyConfig.primaryPhone}`}
+                        className="text-base font-bold text-[#0F2D4A] hover:text-[#9A6E20] transition-colors"
                       >
-                        <Mail className="w-3.5 h-3.5 shrink-0" />
-                        <span>{companyConfig.officialEmail}</span>
+                        {companyConfig.primaryPhoneDisplay}
                       </a>
-                    )}
+                    </div>
+                    <div>
+                      <span className="text-[11px] text-[#526071] block">WhatsApp Desk:</span>
+                      <a
+                        href={`${companyConfig.whatsappLink}?text=${encodeURIComponent(companyConfig.prefilledWhatsAppMessage)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm font-semibold text-[#1B9C4C] hover:underline"
+                      >
+                        {companyConfig.whatsappDisplay}
+                      </a>
+                    </div>
+                    <a
+                      href={`mailto:${companyConfig.officialEmail}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9A6E20] hover:text-[#0F2D4A] transition-colors pt-0.5 break-all"
+                    >
+                      <Mail className="w-3.5 h-3.5 shrink-0" />
+                      <span>{companyConfig.officialEmail}</span>
+                    </a>
                   </div>
                 </div>
 
@@ -636,7 +780,7 @@ export const HomePage: React.FC = () => {
                   </Link>
 
                   <p className="text-center text-[11px] text-[#526071]">
-                    Prompt response from our project coordination desk.
+                    Prompt response from our project &amp; equipment enquiry desk.
                   </p>
                 </div>
               </div>

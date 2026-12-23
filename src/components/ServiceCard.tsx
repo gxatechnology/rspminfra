@@ -7,6 +7,10 @@ import {
   Layers,
   Hammer,
   ClipboardCheck,
+  Grid,
+  SlidersHorizontal,
+  Wrench,
+  Package,
   ArrowRight,
   Check
 } from "lucide-react";
@@ -34,10 +38,20 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index = 0 }) 
         return <Hammer {...iconProps} />;
       case "ClipboardCheck":
         return <ClipboardCheck {...iconProps} />;
+      case "Grid":
+        return <Grid {...iconProps} />;
+      case "SlidersHorizontal":
+        return <SlidersHorizontal {...iconProps} />;
+      case "Wrench":
+        return <Wrench {...iconProps} />;
+      case "Package":
+        return <Package {...iconProps} />;
       default:
         return <Building2 {...iconProps} />;
     }
   };
+
+  const formattedNum = index + 1 < 10 ? `0${index + 1}` : `${index + 1}`;
 
   return (
     <article className="card-elevated flex flex-col h-full bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden group hover:border-[#B8862D]/50">
@@ -52,10 +66,15 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index = 0 }) 
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0F2D4A]/65 via-[#0F2D4A]/10 to-transparent pointer-events-none" />
 
-        {/* Subtle Service Number Tag */}
-        <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-sm text-[11px] font-bold tracking-wider text-[#0F2D4A] shadow-xs">
-          0{index + 1}
-        </span>
+        {/* Service Index + Category Group Tag */}
+        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+          <span className="px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-sm text-[11px] font-bold tracking-wider text-[#0F2D4A] shadow-xs">
+            {formattedNum}
+          </span>
+          <span className="px-2.5 py-1 rounded-md bg-[#0F2D4A]/85 backdrop-blur-sm text-[10px] font-semibold uppercase tracking-wider text-[#E4C578] shadow-xs truncate max-w-[75%]">
+            {service.groupLabel}
+          </span>
+        </div>
 
         {/* Floating Icon Pill */}
         <div className="absolute bottom-3.5 left-4 w-10 h-10 rounded-xl bg-white/95 backdrop-blur-sm border border-[#B8862D]/30 shadow-md flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
@@ -83,8 +102,8 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index = 0 }) 
           ))}
         </ul>
 
-        {/* Learn More CTA */}
-        <div className="pt-4 border-t border-slate-100 mt-auto flex items-center justify-between">
+        {/* Learn More & Enquire CTA */}
+        <div className="pt-4 border-t border-slate-100 mt-auto flex items-center justify-between gap-2">
           <Link
             to={`/services#${service.id}`}
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#9A6E20] hover:text-[#0F2D4A] transition-colors group/link"
@@ -94,10 +113,10 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index = 0 }) 
           </Link>
 
           <Link
-            to={`/contact?service=${encodeURIComponent(service.title)}`}
-            className="text-xs font-medium text-[#526071] hover:text-[#0F2D4A] transition-colors"
+            to={`/contact?service=${encodeURIComponent(service.enquiryCategory)}`}
+            className="text-xs font-semibold text-[#0F2D4A] hover:text-[#9A6E20] transition-colors"
           >
-            Enquire
+            Enquire Now
           </Link>
         </div>
       </div>

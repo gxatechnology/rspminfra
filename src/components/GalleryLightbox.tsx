@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { X, ChevronLeft, ChevronRight, Info } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Info, CheckCircle2 } from "lucide-react";
 import { GalleryImage } from "../config/gallery";
 import { SafeImage } from "./SafeImage";
 
@@ -106,12 +106,17 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
           <p className="text-xs sm:text-sm text-[#526071] mt-1">
             {image.caption}
           </p>
-          {image.isIllustrative && (
+          {image.isClientProvided ? (
+            <div className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>RSPM Infrastructure — Actual Shuttering &amp; Support Equipment Visual</span>
+            </div>
+          ) : image.isIllustrative ? (
             <div className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-[#9A6E20]">
               <Info className="w-3.5 h-3.5" />
-              <span>Representative illustrative architectural visualization</span>
+              <span>Representative illustrative architectural / material visualization</span>
             </div>
-          )}
+          ) : null}
         </div>
       </div>
     </div>

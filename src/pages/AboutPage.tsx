@@ -6,7 +6,8 @@ import {
   Target,
   Compass,
   CheckCircle2,
-  ArrowRight
+  ArrowRight,
+  Briefcase
 } from "lucide-react";
 import { companyConfig } from "../config/company";
 import { PageHero } from "../components/PageHero";
@@ -30,11 +31,11 @@ export const AboutPage: React.FC = () => {
     },
     {
       title: "Collaboration",
-      desc: "Working in close alignment with clients, architects, structural consultants, and specialized trades."
+      desc: "Working in close alignment with clients, architects, structural consultants, and specialized site teams."
     },
     {
       title: "Continuous Improvement",
-      desc: "Adopting modern construction methodologies, proactive site coordination workflows, and rigorous safety protocols."
+      desc: "Adopting practical construction methodologies, proactive site coordination workflows, and workplace safety protocols."
     }
   ];
 
@@ -42,7 +43,7 @@ export const AboutPage: React.FC = () => {
     <div className="flex flex-col min-h-screen bg-white">
       <PageHero
         title="About RSPM Infrastructure"
-        subtitle="A Mumbai & Maharashtra-based construction and civil engineering enterprise dedicated to structural durability, responsible planning, and collaborative development."
+        subtitle="A Mumbai & Maharashtra-based construction, shuttering, building material, and civil engineering enterprise built on structural durability and responsible planning."
         badge="WHO WE ARE"
         breadcrumbs={[{ name: "About Us" }]}
       />
@@ -63,20 +64,22 @@ export const AboutPage: React.FC = () => {
 
               <div className="space-y-4 text-sm sm:text-base text-[#526071] leading-relaxed">
                 <p>
-                  <strong className="text-[#0F2D4A]">{companyConfig.legalName}</strong> is an Indian corporate enterprise incorporated under the Companies Act and registered with the Registrar of Companies (RoC Mumbai). Headquartered in Vasai, Thane, Maharashtra, the company is structured to execute residential construction, commercial buildings, infrastructure development, redevelopment, and civil contracting works.
+                  <strong className="text-[#0F2D4A]">{companyConfig.legalName}</strong> is an Indian corporate enterprise incorporated under the Companies Act and registered with the Registrar of Companies ({companyConfig.roc}). Headquartered in Vasai, Thane, Maharashtra, the company operates across residential construction, commercial buildings, civil contracting, and infrastructure-related development.
                 </p>
                 <p>
-                  Guided by our ethos of <em>"Building Tomorrow, Together,"</em> we unite disciplined civil engineering practices with attentive project coordination. Enduring structures require sound ground preparation, accurate structural execution, and transparent communication at every stage.
+                  Alongside core building and civil works, our operational scope supports active construction sites with shuttering work, adjustable steel props, Jack Munda and formwork support items, building raw materials (Gitti, Balu, Morrum, and shuttering plywood), site equipment enquiries, and technical engineering coordination.
                 </p>
                 <p>
-                  Our operational focus covers residential complexes, commercial workspaces, renovation projects, and urban infrastructure across Mumbai, Thane, and Maharashtra — prioritizing durability, workplace safety, and long-term asset value.
+                  Guided by our ethos of <em>"Building Tomorrow, Together,"</em> we combine practical ground supervision with transparent client communication to deliver durable, safety-conscious execution across Maharashtra.
                 </p>
               </div>
 
               <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-5 text-xs text-[#475569]">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#B8862D] shrink-0" />
-                  <span>CIN: <strong className="font-mono text-[#0F2D4A]">{companyConfig.cin}</strong></span>
+                  <span>
+                    CIN: <strong className="font-mono text-[#0F2D4A]">{companyConfig.cin}</strong>
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Building className="w-4 h-4 text-[#B8862D] shrink-0" />
@@ -200,43 +203,133 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 4: LEADERSHIP */}
+      {/* SECTION 4: LEADERSHIP & MANAGEMENT TEAM */}
       <section className="py-16 sm:py-24 bg-[#EEF2F6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
-              label="BOARD OF DIRECTORS"
-              title="Corporate Leadership"
-              subtitle="Guided by our founding directors with a commitment to responsible governance and professional construction delivery."
+              label="GOVERNANCE & EXECUTION"
+              title="Leadership & Management Team"
+              subtitle="Corporate leadership and project execution personnel guiding RSPM Infrastructure Private Limited."
               align="center"
             />
           </Reveal>
 
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
-            {companyConfig.directors.map((director, idx) => (
-              <StaggerItem key={idx}>
-                <div className="card-elevated bg-white rounded-2xl border border-slate-200/90 p-8 shadow-sm flex flex-col items-center text-center">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#0F2D4A] to-[#1B4974] text-[#E4C578] font-heading font-bold text-xl flex items-center justify-center mb-5 border-2 border-[#B8862D]/40 shadow-md">
-                    {director.initials}
-                  </div>
+          {/* Board of Directors */}
+          <div className="mb-12">
+            <p className="text-center text-xs font-semibold uppercase tracking-widest text-[#9A6E20] mb-6">
+              Board of Directors
+            </p>
 
-                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F8F0DC] text-[11px] uppercase tracking-wider text-[#9A6E20] font-semibold mb-2">
-                    {director.role}
-                  </span>
+            <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
+              {companyConfig.directors.map((director) => {
+                const hasApprovedPhoto = Boolean(director.showPhoto && director.photoPath);
 
-                  <h3 className="font-heading font-bold text-lg sm:text-xl text-[#0F2D4A] mb-1.5">
-                    {director.name}
-                  </h3>
+                if (hasApprovedPhoto) {
+                  return (
+                    <StaggerItem key={director.id} className="h-full">
+                      <div className="card-elevated h-full bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm flex flex-col sm:flex-row">
+                        {/* Approved Portrait Frame */}
+                        <div className="sm:w-48 md:w-52 shrink-0 bg-[#FAF9F6] overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-200/80 aspect-[4/4] sm:aspect-auto">
+                          <img
+                            src={director.photoPath!}
+                            alt={`${director.name} - ${director.role}`}
+                            className="w-full h-full object-cover object-top"
+                          />
+                        </div>
 
-                  <p className="text-xs text-[#526071] leading-relaxed">
-                    {companyConfig.legalName}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerGrid>
+                        {/* Director Details */}
+                        <div className="p-6 sm:p-7 flex flex-col justify-center text-center sm:text-left flex-1">
+                          <span className="inline-flex self-center sm:self-start items-center px-3 py-1 rounded-full bg-[#F8F0DC] text-[11px] uppercase tracking-wider text-[#9A6E20] font-semibold mb-3 border border-[#B8862D]/25">
+                            {director.role}
+                          </span>
 
-          <p className="text-center text-xs text-[#526071] mt-8 max-w-md mx-auto">
+                          <h3 className="font-heading font-bold text-lg sm:text-xl text-[#0F2D4A] mb-2">
+                            {director.name}
+                          </h3>
+
+                          <div className="w-10 h-[2px] bg-[#B8862D] mx-auto sm:mx-0 mb-3" />
+
+                          <p className="text-xs text-[#526071] leading-relaxed">
+                            {companyConfig.legalName}
+                          </p>
+                        </div>
+                      </div>
+                    </StaggerItem>
+                  );
+                }
+
+                // Managing Director: strictly elegant text-only executive card (no image, avatar, silhouette, or placeholder)
+                return (
+                  <StaggerItem key={director.id} className="h-full">
+                    <div className="card-elevated h-full bg-white rounded-2xl border border-slate-200/90 shadow-sm p-8 sm:p-10 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0F2D4A] via-[#B8862D] to-[#0F2D4A]" />
+
+                      <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#F8F0DC] text-[11px] uppercase tracking-wider text-[#9A6E20] font-semibold mb-3.5 border border-[#B8862D]/25">
+                        {director.role}
+                      </span>
+
+                      <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#0F2D4A] mb-3">
+                        {director.name}
+                      </h3>
+
+                      <div className="w-12 h-[2px] bg-[#B8862D] mb-3" />
+
+                      <p className="text-xs text-[#526071] leading-relaxed">
+                        {companyConfig.legalName}
+                      </p>
+                    </div>
+                  </StaggerItem>
+                );
+              })}
+            </StaggerGrid>
+          </div>
+
+          {/* Project & Engineering Team */}
+          <div className="max-w-4xl mx-auto pt-4">
+            <p className="text-center text-xs font-semibold uppercase tracking-widest text-[#9A6E20] mb-6">
+              Project &amp; Engineering Team
+            </p>
+
+            <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+              {companyConfig.teamMembers.map((member) => {
+                const hasApprovedPhoto = Boolean(member.showPhoto && member.photoPath);
+
+                return (
+                  <StaggerItem key={member.id} className="h-full">
+                    <div className="card-elevated h-full bg-white rounded-2xl border border-slate-200/90 shadow-sm p-7 sm:p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                      <div className="absolute top-0 left-0 right-0 h-0.5 bg-[#B8862D]/60" />
+
+                      {hasApprovedPhoto && (
+                        <div className="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-[#B8862D]/35 shadow-sm">
+                          <img
+                            src={member.photoPath!}
+                            alt={`${member.name} - ${member.role}`}
+                            className="w-full h-full object-cover object-top"
+                          />
+                        </div>
+                      )}
+
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8EFF6] text-[11px] uppercase tracking-wider text-[#0F2D4A] font-semibold mb-3">
+                        <Briefcase className="w-3 h-3 text-[#B8862D]" />
+                        <span>{member.role}</span>
+                      </span>
+
+                      <h3 className="font-heading font-bold text-lg sm:text-xl text-[#0F2D4A] mb-2">
+                        {member.name}
+                      </h3>
+
+                      <p className="text-xs text-[#526071]">
+                        {companyConfig.shortName}
+                      </p>
+                    </div>
+                  </StaggerItem>
+                );
+              })}
+            </StaggerGrid>
+          </div>
+
+          <p className="text-center text-xs text-[#526071] mt-9 max-w-md mx-auto">
             Corporate appointments registered with the Ministry of Corporate Affairs, {companyConfig.roc}.
           </p>
         </div>
