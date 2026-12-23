@@ -18,15 +18,15 @@ export interface GalleryImage {
 
 export const galleryCategories = [
   { id: "all", label: "All Visuals" },
-  { id: "construction", label: "Construction" },
   { id: "shuttering-equipment", label: "Shuttering & Equipment" },
   { id: "materials", label: "Materials" },
+  { id: "construction", label: "Construction" },
   { id: "site-support", label: "Site Support" }
 ] as const;
 
 /**
- * Gallery combining authentic client-provided shuttering/equipment photographs
- * and representative Indian construction, materials, and engineering visuals.
+ * Gallery combining actual client-provided shuttering/equipment photographs
+ * and clearly labeled illustrative Indian construction, machinery, and material visuals.
  */
 export const galleryImagesData: GalleryImage[] = [
   {
@@ -41,7 +41,7 @@ export const galleryImagesData: GalleryImage[] = [
   },
   {
     id: "gal-client-2",
-    title: "Telescopic Shuttering Props & Jack Assemblies",
+    title: "Telescopic Shuttering Props & Prop Jacks",
     category: "shuttering-equipment",
     categoryDisplay: "Shuttering & Equipment",
     imageUrl: "/assets/images/client/shuttering-props-vertical.jpg",
@@ -60,12 +60,66 @@ export const galleryImagesData: GalleryImage[] = [
     isClientProvided: true
   },
   {
-    id: "gal-4",
-    title: "Gitti / Crushed Stone Aggregate Material",
+    id: "gal-jcb",
+    title: "JCB / Backhoe Loader at Indian Construction Site",
+    category: "shuttering-equipment",
+    categoryDisplay: "Shuttering & Equipment",
+    imageUrl: "/assets/images/illustrative/jcb-backhoe-india.jpg",
+    caption: "Illustrative image of a yellow backhoe loader supporting site excavation, earthmoving, and soil handling.",
+    isIllustrative: true
+  },
+  {
+    id: "gal-welding",
+    title: "Structural Steel Arc Welding Equipment",
+    category: "shuttering-equipment",
+    categoryDisplay: "Shuttering & Equipment",
+    imageUrl: "/assets/images/illustrative/welding-equipment.jpg",
+    caption: "Illustrative image of steel fabrication and structural metal joining work.",
+    isIllustrative: true
+  },
+  {
+    id: "gal-cutting",
+    title: "Steel & Material Cutting Equipment",
+    category: "shuttering-equipment",
+    categoryDisplay: "Shuttering & Equipment",
+    imageUrl: "/assets/images/illustrative/cutting-equipment.jpg",
+    caption: "Illustrative image of construction metal cutting and site preparation activity.",
+    isIllustrative: true
+  },
+  {
+    id: "gal-gitti",
+    title: "Gitti — Crushed Stone Aggregates",
     category: "materials",
     categoryDisplay: "Materials",
-    imageUrl: "/assets/images/materials-aggregate.jpg",
-    caption: "Graded crushed stone aggregate (Gitti) used in RCC concrete mixes, road sub-bases, and structural foundations.",
+    imageUrl: "/assets/images/illustrative/material-gitti-aggregate.jpg",
+    caption: "Illustrative image of graded crushed stone aggregate (Gitti) used in RCC mixes and road sub-bases.",
+    isIllustrative: true
+  },
+  {
+    id: "gal-balu",
+    title: "Balu — Construction Sand",
+    category: "materials",
+    categoryDisplay: "Materials",
+    imageUrl: "/assets/images/illustrative/material-balu-sand.jpg",
+    caption: "Illustrative image of construction sand (Balu) used in mortar, plastering, and concrete batching.",
+    isIllustrative: true
+  },
+  {
+    id: "gal-morrum",
+    title: "Morrum / Murum Earthwork Fill",
+    category: "materials",
+    categoryDisplay: "Materials",
+    imageUrl: "/assets/images/illustrative/material-morrum.jpg",
+    caption: "Illustrative image of excavated lateritic earth (Morrum / Murum) for plinth filling and road sub-grades.",
+    isIllustrative: true
+  },
+  {
+    id: "gal-plywood",
+    title: "Shuttering Plywood Formwork Panels",
+    category: "materials",
+    categoryDisplay: "Materials",
+    imageUrl: "/assets/images/illustrative/material-shuttering-plywood.jpg",
+    caption: "Illustrative image of multi-layer shuttering plywood panel used in concrete slab and column centering.",
     isIllustrative: true
   },
   {
@@ -102,24 +156,6 @@ export const galleryImagesData: GalleryImage[] = [
     categoryDisplay: "Construction",
     imageUrl: "/assets/images/commercial.jpg",
     caption: "Representative corporate office complex combining masonry cladding and structural glass glazing.",
-    isIllustrative: true
-  },
-  {
-    id: "gal-9",
-    title: "Multi-Level RCC & Structural Steel Framework",
-    category: "construction",
-    categoryDisplay: "Construction",
-    imageUrl: "/assets/images/structural.jpg",
-    caption: "Post-tensioned concrete floor slabs and structural steel framing during multi-storey civil execution.",
-    isIllustrative: true
-  },
-  {
-    id: "gal-10",
-    title: "Elevated Urban Flyover & Civil Infrastructure, Mumbai",
-    category: "construction",
-    categoryDisplay: "Construction",
-    imageUrl: "/assets/images/infrastructure.jpg",
-    caption: "Representative civil infrastructure and elevated carriageway servicing urban commercial corridors.",
     isIllustrative: true
   }
 ];

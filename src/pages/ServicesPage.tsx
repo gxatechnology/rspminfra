@@ -4,217 +4,339 @@ import {
   CheckCircle2,
   ArrowRight,
   MessageSquare,
-  Building2,
-  HardHat,
-  Home,
-  Layers,
-  Hammer,
-  ClipboardCheck,
-  Grid,
-  SlidersHorizontal,
-  Wrench,
-  Package,
   ShieldCheck,
-  Phone
+  Phone,
+  Info,
+  Check
 } from "lucide-react";
-import { servicesData, serviceGroups } from "../config/services";
+import { servicesData } from "../config/services";
+import {
+  jcbSpotlightData,
+  machineryEquipmentCatalog,
+  shutteringSolutionsCatalog,
+  confirmedBuildingMaterials
+} from "../config/catalog";
 import { companyConfig } from "../config/company";
 import { PageHero } from "../components/PageHero";
+import { SectionHeading } from "../components/SectionHeading";
+import { ServiceCard } from "../components/ServiceCard";
+import { CatalogCard } from "../components/CatalogCard";
 import { SafeImage } from "../components/SafeImage";
-import { Reveal } from "../components/MotionPrimitives";
+import { Reveal, StaggerGrid, StaggerItem } from "../components/MotionPrimitives";
 
 export const ServicesPage: React.FC = () => {
-  const getIcon = (name: string) => {
-    const props = { className: "w-4 h-4 text-[#9A6E20]" };
-    switch (name) {
-      case "Home":
-        return <Home {...props} />;
-      case "Building2":
-        return <Building2 {...props} />;
-      case "HardHat":
-        return <HardHat {...props} />;
-      case "Layers":
-        return <Layers {...props} />;
-      case "Hammer":
-        return <Hammer {...props} />;
-      case "ClipboardCheck":
-        return <ClipboardCheck {...props} />;
-      case "Grid":
-        return <Grid {...props} />;
-      case "SlidersHorizontal":
-        return <SlidersHorizontal {...props} />;
-      case "Wrench":
-        return <Wrench {...props} />;
-      case "Package":
-        return <Package {...props} />;
-      default:
-        return <Building2 {...props} />;
-    }
-  };
+  const constructionServices = servicesData.filter((s) => s.groupId === "construction");
+  const engineeringService = servicesData.find((s) => s.id === "project-coordination")!;
+  const weldingAndCutting = machineryEquipmentCatalog.filter(
+    (m) => m.id === "welding-machines" || m.id === "cutting-machines"
+  );
 
-  let runningServiceIdx = 0;
+  const quickNav = [
+    { id: "construction-civil", label: "1. Construction & Civil Works" },
+    { id: "jcb-earthmoving", label: "2. JCB & Earthmoving" },
+    { id: "machinery-equipment", label: "3. Machinery & Equipment" },
+    { id: "shuttering-formwork", label: "4. Shuttering & Formwork" },
+    { id: "welding-cutting", label: "5. Welding & Cutting" },
+    { id: "building-materials", label: "6. Building Materials" },
+    { id: "engineering-support", label: "7. Engineering Support" }
+  ];
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <PageHero
-        title="Construction, Shuttering, Materials & Engineering Solutions"
-        subtitle="Explore our five core business pillars spanning residential and commercial construction, shuttering & adjustable steel props, site machinery support, building raw materials, and engineering coordination."
-        badge="SERVICES & CAPABILITIES"
+        title="Construction, Machinery, Shuttering & Building Materials"
+        subtitle="A visual guide to our building construction services, JCB & earthmoving enquiries, shuttering & adjustable steel props, welding & cutting equipment, building materials, and site engineering support."
+        badge="SERVICES & EQUIPMENT"
         breadcrumbs={[{ name: "Services" }]}
       />
 
-      {/* Pillar Quick Jump Bar */}
-      <section className="bg-[#FAF9F6] py-7 border-b border-slate-200/90">
+      {/* Quick Jump Bar */}
+      <section className="bg-[#FAF9F6] py-6 border-b border-slate-200/90">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-[11px] font-semibold uppercase tracking-widest text-[#9A6E20] mb-3.5">
-            Explore Service Pillars
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-            {serviceGroups.map((grp) => (
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {quickNav.map((item) => (
               <a
-                key={grp.id}
-                href={`#group-${grp.id}`}
+                key={item.id}
+                href={`#${item.id}`}
                 className="px-3.5 py-2 rounded-full text-xs font-medium bg-white hover:bg-[#0F2D4A] hover:text-white text-[#0F2D4A] border border-slate-200 shadow-xs transition-colors"
               >
-                <span className="text-[#9A6E20] font-bold mr-1.5">{grp.code}.</span>
-                {grp.label}
+                {item.label}
               </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* GROUPED SERVICES ARCHITECTURE (A - E) */}
-      <div>
-        {serviceGroups.map((group) => {
-          const groupItems = servicesData.filter((s) => s.groupId === group.id);
-          return (
-            <div key={group.id} id={`group-${group.id}`} className="scroll-mt-24 border-b border-slate-200">
-              {/* Group Pillar Banner */}
-              <div className="bg-[#EEF2F6] py-8 sm:py-10 border-b border-slate-200/80">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                  <div>
-                    <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-[#9A6E20] mb-1">
-                      Category {group.code}
-                    </span>
-                    <h2 className="font-heading text-xl sm:text-2xl lg:text-3xl font-bold text-[#0F2D4A]">
-                      {group.label}
-                    </h2>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#526071] max-w-xl leading-relaxed">
-                    {group.summary}
+      {/* 1. CONSTRUCTION & CIVIL WORKS */}
+      <section id="construction-civil" className="py-16 sm:py-24 bg-white border-b border-slate-200/80 scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              label="PILLAR 01"
+              title="Construction & Civil Works"
+              subtitle="Residential buildings, commercial complexes, RCC civil contracting, site infrastructure works, and property redevelopment across Vasai, Thane, and Maharashtra."
+              align="center"
+            />
+          </Reveal>
+
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {constructionServices.map((service, idx) => (
+              <StaggerItem key={service.id} className="h-full" >
+                <div id={service.id} className="scroll-mt-28 h-full">
+                  <ServiceCard service={service} index={idx} />
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+        </div>
+      </section>
+
+      {/* 2. JCB & EARTHMOVING EQUIPMENT */}
+      <section id="jcb-earthmoving" className="py-16 sm:py-24 bg-[#FAF9F6] border-b border-slate-200/80 scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <Reveal className="lg:col-span-6 relative">
+              <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/3] bg-slate-100 border border-slate-200">
+                <SafeImage
+                  src={jcbSpotlightData.image}
+                  alt={jcbSpotlightData.imageAlt}
+                  fallbackTitle={jcbSpotlightData.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute top-3.5 left-3.5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#0F2D4A]/90 text-[11px] font-semibold text-[#E4C578] shadow-sm">
+                    <Info className="w-3.5 h-3.5" />
+                    <span>Illustrative Image</span>
+                  </span>
+                </div>
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 p-3.5 rounded-xl bg-white/95 backdrop-blur-md border border-white/80 shadow-md">
+                  <p className="text-[11px] text-[#475569] leading-relaxed">
+                    <strong className="text-[#0F2D4A]">Illustrative Image:</strong> {jcbSpotlightData.disclosure}
                   </p>
                 </div>
               </div>
+            </Reveal>
 
-              {/* Group Service Items */}
-              <div className="divide-y divide-slate-200/80">
-                {groupItems.map((service) => {
-                  const currentIdx = runningServiceIdx++;
-                  const isEven = currentIdx % 2 === 1;
-                  const numDisplay = currentIdx + 1 < 10 ? `0${currentIdx + 1}` : `${currentIdx + 1}`;
-
-                  return (
-                    <section
-                      key={service.id}
-                      id={service.id}
-                      className={`py-14 sm:py-20 scroll-mt-24 ${isEven ? "bg-[#FAF9F6]" : "bg-white"}`}
-                    >
-                      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-                          {/* Text Column */}
-                          <Reveal className={isEven ? "lg:order-2" : "lg:order-1"}>
-                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8F0DC] border border-[#B8862D]/25 text-[#9A6E20] text-xs font-semibold uppercase tracking-wider mb-4">
-                              {getIcon(service.iconName)}
-                              <span>
-                                {group.code}.{numDisplay} · {group.label}
-                              </span>
-                            </div>
-
-                            <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#0F2D4A] leading-tight mb-4">
-                              {service.title}
-                            </h3>
-
-                            <p className="text-sm sm:text-base text-[#526071] leading-relaxed mb-6">
-                              {service.detailedDesc}
-                            </p>
-
-                            <div className="mb-7">
-                              <h4 className="font-heading font-semibold text-xs uppercase tracking-wider text-[#0F2D4A] mb-3.5">
-                                Key Offerings &amp; Enquiry Scope
-                              </h4>
-                              <ul className="space-y-2.5">
-                                {service.capabilities.map((cap, capIdx) => (
-                                  <li key={capIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#334155]">
-                                    <CheckCircle2 className="w-4 h-4 text-[#B8862D] shrink-0 mt-0.5" />
-                                    <span>{cap}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-
-                            <div
-                              className={`p-4 rounded-xl border border-slate-200/90 text-xs text-[#526071] mb-8 leading-relaxed ${
-                                isEven ? "bg-white" : "bg-[#FAF9F6]"
-                              }`}
-                            >
-                              <strong className="text-[#0F2D4A] block mb-1">Standard &amp; Execution Focus</strong>
-                              {service.scopeHighlight}
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-3">
-                              <Link
-                                to={`/contact?service=${encodeURIComponent(service.enquiryCategory)}`}
-                                className="inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white bg-[#0F2D4A] hover:bg-[#163E64] rounded-xl shadow-xs transition-colors"
-                              >
-                                <span>Enquire Now</span>
-                                <ArrowRight className="w-3.5 h-3.5 text-[#E4C578]" />
-                              </Link>
-
-                              <a
-                                href={`${companyConfig.whatsappLink}?text=${encodeURIComponent(
-                                  `Hello RSPM Infrastructure, I would like to enquire regarding ${service.title}.`
-                                )}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#0F2D4A] bg-white hover:bg-slate-50 border border-slate-300 rounded-xl transition-colors"
-                              >
-                                <MessageSquare className="w-3.5 h-3.5 text-[#20B358]" />
-                                <span>WhatsApp Enquiry</span>
-                              </a>
-                            </div>
-                          </Reveal>
-
-                          {/* Image Column */}
-                          <Reveal delay={0.1} className={`relative ${isEven ? "lg:order-1" : "lg:order-2"}`}>
-                            <div className="hidden sm:block absolute -inset-2.5 translate-x-2 translate-y-2 rounded-2xl border border-[#B8862D]/30 pointer-events-none" />
-                            <div className="relative rounded-2xl overflow-hidden shadow-lg aspect-[16/11] bg-slate-100 border border-slate-200 group">
-                              <SafeImage
-                                src={service.illustrativeImage}
-                                alt={service.title}
-                                fallbackTitle={service.title}
-                                loading="lazy"
-                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                              />
-                            </div>
-                            <p className="mt-2.5 text-[11px] text-[#526071] text-center italic">
-                              {service.isClientAsset
-                                ? `RSPM Infrastructure — ${service.title.toLowerCase()} visual`
-                                : `Representative illustration of ${service.title.toLowerCase()} scope`}
-                            </p>
-                          </Reveal>
-                        </div>
-                      </div>
-                    </section>
-                  );
-                })}
+            <Reveal delay={0.1} className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#9A6E20] mb-3">
+                <span className="w-5 h-[1.5px] bg-[#B8862D]" />
+                <span>PILLAR 02 · EARTHMOVING MACHINERY</span>
               </div>
-            </div>
-          );
-        })}
-      </div>
 
-      {/* END-OF-PAGE ENQUIRY CTA SECTION */}
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2D4A] leading-tight mb-4">
+                {jcbSpotlightData.title}
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#526071] leading-relaxed mb-6">
+                {jcbSpotlightData.summary}
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-7">
+                {jcbSpotlightData.applications.map((app) => (
+                  <div
+                    key={app}
+                    className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium text-[#0F2D4A]"
+                  >
+                    <Check className="w-4 h-4 text-[#B8862D] shrink-0" />
+                    <span>{app}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <Link
+                  to="/contact?enquiryType=Equipment%20Hire%20%2F%20Rental%20Enquiry&item=JCB%20%2F%20Backhoe%20Loader"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#0F2D4A] hover:bg-[#163E64] rounded-xl shadow-sm transition-colors"
+                >
+                  <span>Enquire About JCB Hire</span>
+                  <ArrowRight className="w-4 h-4 text-[#E4C578]" />
+                </Link>
+
+                <a
+                  href={`${companyConfig.whatsappLink}?text=${encodeURIComponent(
+                    "Hello RSPM Infrastructure, I would like to check JCB / backhoe loader availability for a project site."
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#0F2D4A] bg-[#F8F0DC] hover:bg-[#F1DFA9] border border-[#B8862D]/35 rounded-xl transition-colors"
+                >
+                  <MessageSquare className="w-4 h-4 text-[#20B358]" />
+                  <span>Contact for Equipment Availability</span>
+                </a>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. CONSTRUCTION MACHINERY & EQUIPMENT (A–F GRID) */}
+      <section id="machinery-equipment" className="py-16 sm:py-24 bg-white border-b border-slate-200/80 scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              label="PILLAR 03 · SITE MACHINERY & HARDWARE"
+              title="Construction Machinery & Equipment"
+              subtitle="Enquiry-based site machinery and formwork hardware covering JCB backhoe loaders, welding & cutting machines, adjustable steel props, shuttering jacks, and support pipes."
+              align="center"
+            />
+          </Reveal>
+
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {machineryEquipmentCatalog.map((item) => (
+              <StaggerItem key={item.id} className="h-full">
+                <CatalogCard item={item} ctaLabel="Enquire Availability" />
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+        </div>
+      </section>
+
+      {/* 4. SHUTTERING & FORMWORK SOLUTIONS (CLIENT PHOTOS) */}
+      <section id="shuttering-formwork" className="py-16 sm:py-24 bg-[#EEF2F6] border-b border-slate-200/80 scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              label="PILLAR 04 · SHUTTERING & FORMWORK"
+              title="Shuttering & Formwork Solutions"
+              subtitle="Client-supplied photographs of adjustable steel props, Jack Munda / prop jacks, and shuttering support pipes alongside centering and shuttering plywood enquiries."
+              align="center"
+            />
+          </Reveal>
+
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            {shutteringSolutionsCatalog.map((item) => (
+              <StaggerItem key={item.id} className="h-full">
+                <CatalogCard item={item} ctaLabel="Enquire Now" />
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+
+          <Reveal>
+            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-wrap items-center justify-center gap-3">
+              <Link
+                to="/contact?enquiryType=Shuttering%20Material%20Enquiry&item=Shuttering%20Materials"
+                className="px-5 py-2.5 rounded-xl bg-[#0F2D4A] hover:bg-[#163E64] text-white text-xs font-semibold transition-colors"
+              >
+                Material Requirement Enquiry
+              </Link>
+              <Link
+                to="/contact?enquiryType=Shuttering%20Material%20Enquiry&item=Adjustable%20Steel%20Props"
+                className="px-5 py-2.5 rounded-xl bg-[#FAF9F6] hover:bg-[#F3F1EB] text-[#0F2D4A] border border-slate-300 text-xs font-semibold transition-colors"
+              >
+                Shuttering Equipment Enquiry
+              </Link>
+              <Link
+                to="/contact?enquiryType=Equipment%20Hire%20%2F%20Rental%20Enquiry&item=Adjustable%20Steel%20Props"
+                className="px-5 py-2.5 rounded-xl bg-[#F8F0DC] hover:bg-[#F1DFA9] text-[#0F2D4A] border border-[#B8862D]/30 text-xs font-semibold transition-colors"
+              >
+                Hire / Rental Availability Enquiry
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 5. WELDING & CUTTING EQUIPMENT */}
+      <section id="welding-cutting" className="py-16 sm:py-24 bg-white border-b border-slate-200/80 scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              label="PILLAR 05 · FABRICATION & PREP"
+              title="Welding & Cutting Equipment"
+              subtitle="Site equipment enquiries for steel fabrication, metal joining, cutting operations, and structural site repair support."
+              align="center"
+            />
+          </Reveal>
+
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {weldingAndCutting.map((item) => (
+              <StaggerItem key={item.id} className="h-full">
+                <CatalogCard item={item} ctaLabel="Enquire for Equipment" />
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+        </div>
+      </section>
+
+      {/* 6. BUILDING MATERIALS */}
+      <section id="building-materials" className="py-16 sm:py-24 bg-[#FAF9F6] border-b border-slate-200/80 scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              label="PILLAR 06 · RAW MATERIALS"
+              title="Construction & Building Materials"
+              subtitle="Enquiry-based building materials including Gitti (crushed stone aggregates), Balu (construction sand), Morrum / Murum, and Shuttering Plywood."
+              align="center"
+            />
+          </Reveal>
+
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {confirmedBuildingMaterials.map((mat) => (
+              <StaggerItem key={mat.id} className="h-full">
+                <CatalogCard item={mat} ctaLabel="Enquire for Availability" />
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+        </div>
+      </section>
+
+      {/* 7. ENGINEERING & PROJECT SUPPORT */}
+      <section id="engineering-support" className="py-16 sm:py-24 bg-white scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <Reveal>
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#9A6E20] mb-3">
+                <span className="w-5 h-[1.5px] bg-[#B8862D]" />
+                <span>PILLAR 07 · TECHNICAL SUPPORT</span>
+              </div>
+
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2D4A] leading-tight mb-4">
+                {engineeringService.title}
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#526071] leading-relaxed mb-6">
+                {engineeringService.detailedDesc}
+              </p>
+
+              <ul className="space-y-2.5 mb-8">
+                {engineeringService.capabilities.map((cap, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#334155]">
+                    <CheckCircle2 className="w-4 h-4 text-[#B8862D] shrink-0 mt-0.5" />
+                    <span>{cap}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                to="/contact?enquiryType=Construction%20Service%20Enquiry&item=Engineering%20Support"
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white bg-[#0F2D4A] hover:bg-[#163E64] rounded-xl shadow-xs transition-colors"
+              >
+                <span>Enquire About Engineering Support</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#E4C578]" />
+              </Link>
+            </Reveal>
+
+            <Reveal delay={0.1} className="relative">
+              <div className="hidden sm:block absolute -inset-2.5 translate-x-2 translate-y-2 rounded-2xl border border-[#B8862D]/30 pointer-events-none" />
+              <div className="relative rounded-2xl overflow-hidden shadow-lg aspect-[16/11] bg-slate-100 border border-slate-200">
+                <SafeImage
+                  src={engineeringService.illustrativeImage}
+                  alt={engineeringService.title}
+                  fallbackTitle={engineeringService.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <p className="mt-2.5 text-[11px] text-[#526071] text-center italic">
+                Representative illustration of site engineering and project coordination
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* END-OF-PAGE ENQUIRY CTA */}
       <section className="py-16 sm:py-20 bg-gradient-to-br from-[#0F2D4A] via-[#153B5E] to-[#1B4974] text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-architectural-dots opacity-35 pointer-events-none" />
         <Reveal className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -227,11 +349,11 @@ export const ServicesPage: React.FC = () => {
             className="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-white mb-4"
             style={{ textWrap: "balance" }}
           >
-            Need Construction, Shuttering or Material Support?
+            Need Construction, JCB Hire, Shuttering or Material Support?
           </h2>
 
           <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl mx-auto mb-8">
-            Share your project specifications, shuttering prop quantities, equipment needs, or material requirements directly with our coordination desk.
+            Share your project specifications, equipment durations, shuttering prop quantities, or material requirements directly with our team.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

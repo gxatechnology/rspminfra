@@ -7,7 +7,8 @@ import {
   Compass,
   CheckCircle2,
   ArrowRight,
-  Briefcase
+  Briefcase,
+  Quote
 } from "lucide-react";
 import { companyConfig } from "../config/company";
 import { PageHero } from "../components/PageHero";
@@ -16,6 +17,47 @@ import { SafeImage } from "../components/SafeImage";
 import { Reveal, StaggerGrid, StaggerItem } from "../components/MotionPrimitives";
 
 export const AboutPage: React.FC = () => {
+  const director = companyConfig.directors.find((d) => d.id === "raghunath-shivshankar-rai")!;
+  const managingDirector = companyConfig.directors.find((d) => d.id === "sita-raghunath-rai")!;
+
+  const directorFocusPoints = [
+    {
+      label: "Leadership Role",
+      detail: "Guiding operational strategy, site execution priorities, and corporate governance."
+    },
+    {
+      label: "Industry Focus",
+      detail: "Residential, commercial, civil contracting, shuttering systems, and site support."
+    },
+    {
+      label: "Construction & Operations",
+      detail: "Overseeing structured project planning, equipment coordination, and quality standards."
+    },
+    {
+      label: "Company Vision Support",
+      detail: "Advancing responsible built environments and lasting stakeholder partnerships."
+    }
+  ];
+
+  const mdHighlights = [
+    {
+      label: "Leadership Role",
+      detail: "Executive direction and board-level stewardship for company operations."
+    },
+    {
+      label: "Administrative Oversight",
+      detail: "Structured corporate administration, compliance alignment, and governance discipline."
+    },
+    {
+      label: "Company Coordination",
+      detail: "Aligning internal management workflows, documentation, and stakeholder communication."
+    },
+    {
+      label: "Strategic Support",
+      detail: "Supporting measured organizational growth and long-term operational stability."
+    }
+  ];
+
   const coreValues = [
     {
       title: "Integrity",
@@ -115,8 +157,179 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 2: VISION & MISSION */}
-      <section className="py-16 sm:py-24 bg-[#FAF9F6]">
+      {/* SECTION 2: LEADERSHIP & MANAGEMENT HIERARCHY */}
+      <section className="py-16 sm:py-24 bg-[#FAF9F6] border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              label="CORPORATE GOVERNANCE"
+              title="Leadership & Management"
+              subtitle="Guided by dedicated corporate leadership and on-site engineering oversight across Maharashtra."
+              align="center"
+            />
+          </Reveal>
+
+          {/* 1. FEATURED DIRECTOR SECTION — TOP PRIORITY */}
+          <Reveal className="mb-16 sm:mb-20">
+            <div className="bg-white rounded-3xl border border-slate-200/90 shadow-lg shadow-[#0F2D4A]/5 overflow-hidden">
+              <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                {/* LEFT: Large Approved Office Portrait */}
+                <div className="lg:col-span-5 relative bg-[#EEF2F6] min-h-[340px] sm:min-h-[420px] lg:min-h-[520px] overflow-hidden">
+                  <img
+                    src={director.photoPath!}
+                    alt={`${director.name} — ${director.role}, ${companyConfig.shortName}`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F2D4A]/25 via-transparent to-transparent pointer-events-none" />
+                </div>
+
+                {/* RIGHT: Structured Executive Content */}
+                <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
+                  <div className="inline-flex self-start items-center gap-2 px-3.5 py-1 rounded-full bg-[#F8F0DC] border border-[#B8862D]/30 text-[11px] font-semibold uppercase tracking-widest text-[#9A6E20] mb-4">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B8862D]" />
+                    <span>{director.role}</span>
+                  </div>
+
+                  <h3 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F2D4A] leading-tight mb-1.5">
+                    {director.name}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#9A6E20] mb-6">
+                    RSPM Infrastructure Private Limited
+                  </p>
+
+                  <div className="space-y-3.5 text-sm sm:text-base text-[#526071] leading-relaxed mb-7">
+                    <p>
+                      He plays a key leadership role in guiding the company's construction and operational direction across residential, commercial, civil contracting, shuttering, and site support activities.
+                    </p>
+                    <p>
+                      He contributes to the company's focus on responsible planning, execution discipline, and long-term construction value for clients and partners.
+                    </p>
+                  </div>
+
+                  {/* Structured Focus Blocks */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-7">
+                    {directorFocusPoints.map((pt) => (
+                      <div
+                        key={pt.label}
+                        className="p-3.5 rounded-xl bg-[#FAF9F6] border border-slate-200/80"
+                      >
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F2D4A] mb-1">
+                          {pt.label}
+                        </p>
+                        <p className="text-xs text-[#526071] leading-relaxed">{pt.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Quote Highlight Box */}
+                  <blockquote className="p-4 sm:p-5 rounded-xl bg-[#F8F0DC]/60 border-l-4 border-[#B8862D] flex items-start gap-3">
+                    <Quote className="w-5 h-5 text-[#9A6E20] shrink-0 mt-0.5" />
+                    <p className="font-heading text-sm sm:text-base font-semibold text-[#0F2D4A] italic leading-relaxed">
+                      "Committed to quality, execution discipline and long-term construction value."
+                    </p>
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 2. MANAGING DIRECTOR SECTION — TEXT-ONLY EXECUTIVE BLOCK (NO CARD DESIGN, NO IMAGE) */}
+          <Reveal className="mb-16 sm:mb-20">
+            <div className="max-w-5xl mx-auto py-10 sm:py-12 border-y border-slate-300/70">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                {/* Left Identity Column */}
+                <div className="lg:col-span-5">
+                  <span className="inline-block text-xs font-semibold uppercase tracking-widest text-[#9A6E20] mb-2">
+                    {managingDirector.role}
+                  </span>
+
+                  <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#0F2D4A] leading-tight mb-2">
+                    {managingDirector.name}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#526071] mb-4">
+                    RSPM Infrastructure Private Limited
+                  </p>
+
+                  <div className="w-16 h-[2px] bg-[#B8862D]" />
+                </div>
+
+                {/* Right Editorial Profile Column */}
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="space-y-3.5 text-sm sm:text-base text-[#526071] leading-relaxed">
+                    <p>
+                      As Managing Director of RSPM Infrastructure Private Limited, {managingDirector.name} provides executive leadership and corporate oversight to support disciplined, accountable operations across the organization.
+                    </p>
+                    <p>
+                      She supports administrative governance, internal company coordination, and strategic alignment so project teams and business operations operate with consistency and transparency.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 pt-3 border-t border-slate-200/80">
+                    {mdHighlights.map((item) => (
+                      <div key={item.label} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-[#B8862D] shrink-0 mt-0.5" />
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wider text-[#0F2D4A]">
+                            {item.label}
+                          </p>
+                          <p className="text-xs text-[#526071] leading-relaxed mt-0.5">
+                            {item.detail}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 3. PROJECT & ENGINEERING TEAM SECTION */}
+          <div className="max-w-4xl mx-auto">
+            <Reveal className="text-center mb-8">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#9A6E20] mb-2">
+                OPERATIONS &amp; SITE EXECUTION
+              </p>
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#0F2D4A]">
+                Project &amp; Engineering Team
+              </h3>
+              <p className="text-xs sm:text-sm text-[#526071] mt-2 max-w-xl mx-auto">
+                Dedicated project coordination and site engineering support overseeing drawings, schedules, and ground execution.
+              </p>
+            </Reveal>
+
+            <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {companyConfig.teamMembers.map((member) => (
+                <StaggerItem key={member.id}>
+                  <div className="card-elevated bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7 flex items-center gap-4">
+                    <div className="w-11 h-11 rounded-xl bg-[#EEF2F6] border border-[#0F2D4A]/10 text-[#0F2D4A] flex items-center justify-center shrink-0">
+                      <Briefcase className="w-5 h-5 text-[#B8862D]" />
+                    </div>
+                    <div>
+                      <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#9A6E20] mb-0.5">
+                        {member.role}
+                      </span>
+                      <h4 className="font-heading font-bold text-lg text-[#0F2D4A]">
+                        {member.name}
+                      </h4>
+                      <p className="text-xs text-[#526071]">{companyConfig.shortName}</p>
+                    </div>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerGrid>
+
+            <p className="text-center text-xs text-[#526071] mt-8">
+              Board appointments registered with the Ministry of Corporate Affairs, {companyConfig.roc}.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: VISION & MISSION */}
+      <section className="py-16 sm:py-24 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -129,8 +342,8 @@ export const AboutPage: React.FC = () => {
 
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <StaggerItem className="h-full">
-              <div className="card-elevated h-full bg-white p-8 sm:p-10 rounded-2xl border border-slate-200/90 shadow-sm relative flex flex-col">
-                <div className="w-12 h-12 rounded-xl bg-[#F8F0DC] text-[#9A6E20] border border-[#B8862D]/25 flex items-center justify-center mb-6">
+              <div className="card-elevated h-full bg-[#FAF9F6] p-8 sm:p-10 rounded-2xl border border-slate-200/90 shadow-sm relative flex flex-col">
+                <div className="w-12 h-12 rounded-xl bg-white text-[#9A6E20] border border-[#B8862D]/25 flex items-center justify-center mb-6 shadow-xs">
                   <Target className="w-6 h-6" />
                 </div>
 
@@ -149,8 +362,8 @@ export const AboutPage: React.FC = () => {
             </StaggerItem>
 
             <StaggerItem className="h-full">
-              <div className="card-elevated h-full bg-white p-8 sm:p-10 rounded-2xl border border-slate-200/90 shadow-sm relative flex flex-col">
-                <div className="w-12 h-12 rounded-xl bg-[#E8EFF6] text-[#0F2D4A] border border-[#0F2D4A]/15 flex items-center justify-center mb-6">
+              <div className="card-elevated h-full bg-[#FAF9F6] p-8 sm:p-10 rounded-2xl border border-slate-200/90 shadow-sm relative flex flex-col">
+                <div className="w-12 h-12 rounded-xl bg-white text-[#0F2D4A] border border-[#0F2D4A]/15 flex items-center justify-center mb-6 shadow-xs">
                   <Compass className="w-6 h-6" />
                 </div>
 
@@ -171,8 +384,8 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 3: CORE VALUES */}
-      <section className="py-16 sm:py-24 bg-white border-y border-slate-200/80">
+      {/* SECTION 4: CORE VALUES */}
+      <section className="py-16 sm:py-24 bg-[#EEF2F6] border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -186,7 +399,7 @@ export const AboutPage: React.FC = () => {
           <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {coreValues.map((val, idx) => (
               <StaggerItem key={idx} className="h-full">
-                <div className="card-elevated h-full bg-[#FAF9F6] p-6 sm:p-8 rounded-2xl border border-slate-200/80 hover:border-[#B8862D]/50 transition-colors flex flex-col">
+                <div className="card-elevated h-full bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 hover:border-[#B8862D]/50 transition-colors flex flex-col">
                   <div className="flex items-center gap-2.5 mb-3">
                     <CheckCircle2 className="w-5 h-5 text-[#B8862D] shrink-0" />
                     <h3 className="font-heading font-bold text-lg text-[#0F2D4A]">
@@ -203,140 +416,8 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 4: LEADERSHIP & MANAGEMENT TEAM */}
-      <section className="py-16 sm:py-24 bg-[#EEF2F6]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              label="GOVERNANCE & EXECUTION"
-              title="Leadership & Management Team"
-              subtitle="Corporate leadership and project execution personnel guiding RSPM Infrastructure Private Limited."
-              align="center"
-            />
-          </Reveal>
-
-          {/* Board of Directors */}
-          <div className="mb-12">
-            <p className="text-center text-xs font-semibold uppercase tracking-widest text-[#9A6E20] mb-6">
-              Board of Directors
-            </p>
-
-            <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
-              {companyConfig.directors.map((director) => {
-                const hasApprovedPhoto = Boolean(director.showPhoto && director.photoPath);
-
-                if (hasApprovedPhoto) {
-                  return (
-                    <StaggerItem key={director.id} className="h-full">
-                      <div className="card-elevated h-full bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm flex flex-col sm:flex-row">
-                        {/* Approved Portrait Frame */}
-                        <div className="sm:w-48 md:w-52 shrink-0 bg-[#FAF9F6] overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-200/80 aspect-[4/4] sm:aspect-auto">
-                          <img
-                            src={director.photoPath!}
-                            alt={`${director.name} - ${director.role}`}
-                            className="w-full h-full object-cover object-top"
-                          />
-                        </div>
-
-                        {/* Director Details */}
-                        <div className="p-6 sm:p-7 flex flex-col justify-center text-center sm:text-left flex-1">
-                          <span className="inline-flex self-center sm:self-start items-center px-3 py-1 rounded-full bg-[#F8F0DC] text-[11px] uppercase tracking-wider text-[#9A6E20] font-semibold mb-3 border border-[#B8862D]/25">
-                            {director.role}
-                          </span>
-
-                          <h3 className="font-heading font-bold text-lg sm:text-xl text-[#0F2D4A] mb-2">
-                            {director.name}
-                          </h3>
-
-                          <div className="w-10 h-[2px] bg-[#B8862D] mx-auto sm:mx-0 mb-3" />
-
-                          <p className="text-xs text-[#526071] leading-relaxed">
-                            {companyConfig.legalName}
-                          </p>
-                        </div>
-                      </div>
-                    </StaggerItem>
-                  );
-                }
-
-                // Managing Director: strictly elegant text-only executive card (no image, avatar, silhouette, or placeholder)
-                return (
-                  <StaggerItem key={director.id} className="h-full">
-                    <div className="card-elevated h-full bg-white rounded-2xl border border-slate-200/90 shadow-sm p-8 sm:p-10 flex flex-col items-center justify-center text-center relative overflow-hidden">
-                      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0F2D4A] via-[#B8862D] to-[#0F2D4A]" />
-
-                      <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#F8F0DC] text-[11px] uppercase tracking-wider text-[#9A6E20] font-semibold mb-3.5 border border-[#B8862D]/25">
-                        {director.role}
-                      </span>
-
-                      <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#0F2D4A] mb-3">
-                        {director.name}
-                      </h3>
-
-                      <div className="w-12 h-[2px] bg-[#B8862D] mb-3" />
-
-                      <p className="text-xs text-[#526071] leading-relaxed">
-                        {companyConfig.legalName}
-                      </p>
-                    </div>
-                  </StaggerItem>
-                );
-              })}
-            </StaggerGrid>
-          </div>
-
-          {/* Project & Engineering Team */}
-          <div className="max-w-4xl mx-auto pt-4">
-            <p className="text-center text-xs font-semibold uppercase tracking-widest text-[#9A6E20] mb-6">
-              Project &amp; Engineering Team
-            </p>
-
-            <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-              {companyConfig.teamMembers.map((member) => {
-                const hasApprovedPhoto = Boolean(member.showPhoto && member.photoPath);
-
-                return (
-                  <StaggerItem key={member.id} className="h-full">
-                    <div className="card-elevated h-full bg-white rounded-2xl border border-slate-200/90 shadow-sm p-7 sm:p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
-                      <div className="absolute top-0 left-0 right-0 h-0.5 bg-[#B8862D]/60" />
-
-                      {hasApprovedPhoto && (
-                        <div className="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-[#B8862D]/35 shadow-sm">
-                          <img
-                            src={member.photoPath!}
-                            alt={`${member.name} - ${member.role}`}
-                            className="w-full h-full object-cover object-top"
-                          />
-                        </div>
-                      )}
-
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8EFF6] text-[11px] uppercase tracking-wider text-[#0F2D4A] font-semibold mb-3">
-                        <Briefcase className="w-3 h-3 text-[#B8862D]" />
-                        <span>{member.role}</span>
-                      </span>
-
-                      <h3 className="font-heading font-bold text-lg sm:text-xl text-[#0F2D4A] mb-2">
-                        {member.name}
-                      </h3>
-
-                      <p className="text-xs text-[#526071]">
-                        {companyConfig.shortName}
-                      </p>
-                    </div>
-                  </StaggerItem>
-                );
-              })}
-            </StaggerGrid>
-          </div>
-
-          <p className="text-center text-xs text-[#526071] mt-9 max-w-md mx-auto">
-            Corporate appointments registered with the Ministry of Corporate Affairs, {companyConfig.roc}.
-          </p>
-        </div>
-      </section>
-
       {/* SECTION 5: CORPORATE INFORMATION TABLE */}
-      <section className="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+      <section className="py-16 sm:py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading

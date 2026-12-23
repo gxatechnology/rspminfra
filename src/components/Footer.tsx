@@ -8,13 +8,13 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   const servicesList = [
-    { name: "Residential & Commercial Construction", href: "/services#residential-construction" },
-    { name: "Civil & Infrastructure Works", href: "/services#civil-construction" },
-    { name: "Shuttering & Formwork Solutions", href: "/services#shuttering-work-formwork" },
-    { name: "Adjustable Props & Jack Munda", href: "/services#adjustable-steel-props-munda" },
-    { name: "Machinery & Site Equipment", href: "/services#machinery-site-equipment" },
-    { name: "Building Materials (Gitti, Balu, Morrum)", href: "/services#building-construction-materials" },
-    { name: "Engineering & Project Support", href: "/services#project-coordination" }
+    { name: "Construction & Civil Works", href: "/services#construction-civil" },
+    { name: "JCB & Earthmoving Equipment", href: "/services#jcb-earthmoving" },
+    { name: "Machinery & Equipment Catalogue", href: "/equipment" },
+    { name: "Shuttering & Adjustable Steel Props", href: "/services#shuttering-formwork" },
+    { name: "Welding & Cutting Equipment", href: "/services#welding-cutting" },
+    { name: "Building Materials (Gitti, Balu, Morrum)", href: "/services#building-materials" },
+    { name: "Engineering & Site Support", href: "/services#engineering-support" }
   ];
 
   return (

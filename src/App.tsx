@@ -9,6 +9,7 @@ import { HomePage } from "./pages/HomePage";
 
 const AboutPage = lazy(() => import("./pages/AboutPage").then((m) => ({ default: m.AboutPage })));
 const ServicesPage = lazy(() => import("./pages/ServicesPage").then((m) => ({ default: m.ServicesPage })));
+const EquipmentPage = lazy(() => import("./pages/EquipmentPage").then((m) => ({ default: m.EquipmentPage })));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage").then((m) => ({ default: m.ProjectsPage })));
 const GalleryPage = lazy(() => import("./pages/GalleryPage").then((m) => ({ default: m.GalleryPage })));
 const ContactPage = lazy(() => import("./pages/ContactPage").then((m) => ({ default: m.ContactPage })));
@@ -38,6 +39,7 @@ export default function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/services" element={<ServicesPage />} />
+                <Route path="/equipment" element={<EquipmentPage />} />
                 <Route path="/projects" element={<ProjectsPage />} />
                 <Route path="/gallery" element={<GalleryPage />} />
                 <Route path="/contact" element={<ContactPage />} />
@@ -48,8 +50,6 @@ export default function App() {
           </main>
 
           <Footer />
-
-          {/* Mandatory Sticky Floating Call + WhatsApp + Back-to-Top Dock */}
           <StickyContactDock />
         </div>
       </BrowserRouter>
