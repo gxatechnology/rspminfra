@@ -84,7 +84,7 @@ export const companyConfig: CompanyConfig = {
   whatsappNumber: "919096671425",
   whatsappLink: "https://wa.me/919096671425",
   prefilledWhatsAppMessage: "Hello RSPM Infrastructure, I would like to enquire about your construction and infrastructure services. Please share more details.",
-  officialEmail: null, // Keep null until client supplies official domain email
+  officialEmail: "rspminfrastructure2026@gmail.com",
   logoPath: "/assets/aistudio/Architectural_RSPM_Arch_Logo_99df05d8.png",
   headerLogoPath: "/assets/images/rspm_logo_crop.png",
   // Google Maps search query using the exact registered corporate address

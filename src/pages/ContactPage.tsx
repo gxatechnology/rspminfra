@@ -113,19 +113,22 @@ export const ContactPage: React.FC = () => {
 
                   {companyConfig.officialEmail && (
                     <div className="flex items-start gap-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-[#F8F0DC] text-[#9A6E20] flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#F8F0DC] text-[#9A6E20] border border-[#B8862D]/25 flex items-center justify-center shrink-0">
                         <Mail className="w-5 h-5" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <h3 className="font-heading font-semibold text-xs uppercase tracking-wider text-[#0F2D4A]">
                           Official Email
                         </h3>
                         <a
                           href={`mailto:${companyConfig.officialEmail}`}
-                          className="text-sm font-semibold text-[#0F2D4A] hover:text-[#9A6E20] transition-colors"
+                          className="text-sm sm:text-base font-bold text-[#0F2D4A] hover:text-[#9A6E20] transition-colors block mt-0.5 break-all"
                         >
                           {companyConfig.officialEmail}
                         </a>
+                        <p className="text-[11px] text-[#526071] mt-0.5">
+                          For formal proposals, drawings &amp; corporate correspondence
+                        </p>
                       </div>
                     </div>
                   )}

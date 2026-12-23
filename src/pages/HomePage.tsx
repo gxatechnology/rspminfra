@@ -13,7 +13,8 @@ import {
   Clock,
   Award,
   Building2,
-  CheckCircle2
+  CheckCircle2,
+  Mail
 } from "lucide-react";
 import { companyConfig } from "../config/company";
 import { servicesData } from "../config/services";
@@ -612,6 +613,15 @@ export const HomePage: React.FC = () => {
                     <p className="text-[11px] text-[#526071] mt-1">
                       Available Mon – Sat during standard working hours
                     </p>
+                    {companyConfig.officialEmail && (
+                      <a
+                        href={`mailto:${companyConfig.officialEmail}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9A6E20] hover:text-[#0F2D4A] transition-colors mt-2 break-all"
+                      >
+                        <Mail className="w-3.5 h-3.5 shrink-0" />
+                        <span>{companyConfig.officialEmail}</span>
+                      </a>
+                    )}
                   </div>
                 </div>
 

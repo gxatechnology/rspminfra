@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Phone, MessageSquare, MapPin, ExternalLink, ShieldCheck, ArrowRight } from "lucide-react";
+import { Phone, MessageSquare, MapPin, Mail, ExternalLink, ShieldCheck, ArrowRight } from "lucide-react";
 import { companyConfig } from "../config/company";
 import { navigationItems } from "../config/navigation";
 
@@ -143,6 +143,22 @@ export const Footer: React.FC = () => {
                   </a>
                 </div>
               </div>
+
+              {/* Official Email */}
+              {companyConfig.officialEmail && (
+                <div className="flex items-start gap-2.5">
+                  <Mail className="w-4 h-4 text-[#E4C578] shrink-0 mt-0.5" />
+                  <div className="min-w-0">
+                    <span className="block text-xs text-slate-300/80">Official Email:</span>
+                    <a
+                      href={`mailto:${companyConfig.officialEmail}`}
+                      className="font-semibold text-white hover:text-[#E4C578] transition-colors break-all text-xs sm:text-sm"
+                    >
+                      {companyConfig.officialEmail}
+                    </a>
+                  </div>
+                </div>
+              )}
 
               {/* Registered Address */}
               <div className="flex items-start gap-2.5">

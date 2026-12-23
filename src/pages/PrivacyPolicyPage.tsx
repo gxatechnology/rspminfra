@@ -99,6 +99,17 @@ export const PrivacyPolicyPage: React.FC = () => {
                 <p>Attention: Corporate Inquiries Desk</p>
                 <p>{companyConfig.registeredOffice.fullFormatted}</p>
                 <p>Phone: {companyConfig.primaryPhoneDisplay}</p>
+                {companyConfig.officialEmail && (
+                  <p>
+                    Email:{" "}
+                    <a
+                      href={`mailto:${companyConfig.officialEmail}`}
+                      className="font-semibold text-[#9A6E20] hover:underline break-all"
+                    >
+                      {companyConfig.officialEmail}
+                    </a>
+                  </p>
+                )}
               </div>
             </div>
 
